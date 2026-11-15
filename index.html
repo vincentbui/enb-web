@@ -1258,6 +1258,10 @@ body{background:var(--ivory)}
 .pfc-card.gone{pointer-events:none;visibility:hidden}
 .pfc-cap small{line-height:1.35}
 .pfc-num{white-space:nowrap;flex:none}
+.pfc-cap small .pfc-fl{display:inline-block;width:20px;height:14px;border-radius:2px;vertical-align:-2px;margin-right:7px;box-shadow:0 0 0 1px rgba(11,31,58,.18)}
+.hz-meta span{line-height:1.3}
+.hz-meta b{margin-bottom:0}
+.stat span{line-height:1.35}
 @media(max-width:767px){.pfc-ctrl{flex-wrap:wrap;row-gap:10px}.pfc-ctrl .dots{order:5;flex:0 0 100%;flex-wrap:wrap}}
 @media(max-width:899px){.tip{position:static;max-width:none;margin-top:10px}}
 @media(max-width:767px){
@@ -1652,7 +1656,7 @@ body{background:var(--ivory)}
 <div class="catrow"><div class="catc"><img src="./assets/49acb5844baa87ce4f21cf588bf79d29.jpg" alt="" aria-hidden="true" loading="lazy"><div><b>Health &amp; Wellness</b><span>General wellness · Joint &amp; bone · Cardiovascular · Specialized support</span></div></div><div class="catc"><img src="./assets/3c3b9c33f78ebc0c387933192d937a63.jpg" alt="" aria-hidden="true" loading="lazy"><div><b>Nutrition &amp; Supplements</b><span>Vitamins &amp; minerals · Supplements · Plant-based · Functional nutrition</span></div></div><div class="catc"><img src="./assets/b0ede46a75d4798c77e923e2ede33f30.jpg" alt="" aria-hidden="true" loading="lazy"><div><b>Beauty &amp; Personal Care</b><span>Skincare · Beauty supplements · Personal care · Beauty &amp; wellness</span></div></div></div>
 <div class="pfc" role="region" aria-roledescription="carousel" aria-label="E&amp;B Health product portfolio" onMouseEnter="{{pfHoverOn}}" onMouseLeave="{{pfHoverOff}}" onTouchStart="{{pfTouchStart}}" onTouchEnd="{{pfTouchEnd}}">
 <div class="pfc-stage">
-<sc-for list="{{pfCards}}" as="c" hint-placeholder-count="5"><button type="button" class="{{c.cls}}" style="{{c.style}}" onClick="{{c.go}}" aria-label="{{c.label}}" aria-current="{{c.cur}}" tabindex="{{c.tab}}"><span class="pfc-img"><img src="{{c.src}}" alt="{{c.alt}}" width="960" height="720" loading="lazy"></span><span class="pfc-cap"><img src="./assets/671d17b9a09b17bcb6d6dbbfdfa79357.png" alt="" aria-hidden="true"><span><b>{{c.name}}</b><small>{{c.sub}}</small></span><span class="pfc-num">{{c.num}}</span></span></button></sc-for>
+<sc-for list="{{pfCards}}" as="c" hint-placeholder-count="5"><button type="button" class="{{c.cls}}" style="{{c.style}}" onClick="{{c.go}}" aria-label="{{c.label}}" aria-current="{{c.cur}}" tabindex="{{c.tab}}"><span class="pfc-img"><img src="{{c.src}}" alt="{{c.alt}}" width="960" height="720" loading="lazy"></span><span class="pfc-cap"><img src="./assets/671d17b9a09b17bcb6d6dbbfdfa79357.png" alt="" aria-hidden="true"><span><b>{{c.name}}</b><small><sc-if value="{{c.hasFlag}}" hint-placeholder-val="{{ false }}"><img class="pfc-fl" src="{{c.flag}}" alt="{{c.geo}}" width="20" height="14"></sc-if>{{c.sub}}</small></span><span class="pfc-num">{{c.num}}</span></span></button></sc-for>
 </div>
 <div class="pfc-ctrl">
 <button type="button" class="arr" aria-label="Previous product" onClick="{{pfPrev}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg></button>
@@ -1794,11 +1798,11 @@ var PF_ITEMS = [
   { name: 'KiwiGold Probiotics', src: './assets/15e70b2bb2c95abd54ff2494435b9bbd.jpg', alt: 'KiwiGold Probiotics bottle with white blossoms on moss' },
   { name: 'Fibervital', src: './assets/e63012080b8ffe0fa7333270075baf28.jpg', alt: 'Fibervital boxes and sachets on a mossy rock' },
   { name: 'Enotolic', src: './assets/e3a6c57b026328e5f8acd033c950fa49.jpg', alt: 'Enotolic box and bottle with green grapes on moss' },
-  { name: 'Megamove390-id', sub: 'Top 1 · Indonesia · $24–28 · AR 30–35%', src: './assets/offer-01.webp', alt: 'Megamove390-id product box and bottle' },
-  { name: 'Protolite-th', sub: 'Top 2 · Thailand · $26–30 · AR 30–35%', src: './assets/offer-02.webp', alt: 'Protolite-th product box and bottle' },
-  { name: 'Detarin-th', sub: 'Top 3 · Thailand · $26–30 · AR 35–40%', src: './assets/offer-03.webp', alt: 'Detarin-th product box and bottle' },
-  { name: 'Bonivita-my', sub: 'Top 4 · Malaysia · $24–28 · AR 35–40%', src: './assets/offer-04.webp', alt: 'Bonivita-my product box and bottle' },
-  { name: 'Urafirin-my', sub: 'Top 5 · Malaysia · $24–28 · AR 30–35%', src: './assets/offer-05.webp', alt: 'Urafirin-my product box and bottle' }
+  { name: 'Megamove390-id', sub: 'Top 1 · $24–28 · AR 30–35%', geo: 'Indonesia', flag: './assets/flags/id.svg', src: './assets/offer-01.webp', alt: 'Megamove390-id product box and bottle' },
+  { name: 'Protolite-th', sub: 'Top 2 · $26–30 · AR 30–35%', geo: 'Thailand', flag: './assets/flags/th.svg', src: './assets/offer-02.webp', alt: 'Protolite-th product box and bottle' },
+  { name: 'Detarin-th', sub: 'Top 3 · $26–30 · AR 35–40%', geo: 'Thailand', flag: './assets/flags/th.svg', src: './assets/offer-03.webp', alt: 'Detarin-th product box and bottle' },
+  { name: 'Bonivita-my', sub: 'Top 4 · $24–28 · AR 35–40%', geo: 'Malaysia', flag: './assets/flags/my.svg', src: './assets/offer-04.webp', alt: 'Bonivita-my product box and bottle' },
+  { name: 'Urafirin-my', sub: 'Top 5 · $24–28 · AR 30–35%', geo: 'Malaysia', flag: './assets/flags/my.svg', src: './assets/offer-05.webp', alt: 'Urafirin-my product box and bottle' }
 ];
 var PFN = PF_ITEMS.length;
 var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -1979,7 +1983,7 @@ class Component extends DCLogic {
       ofLive: 'Offer ' + (s.of + 1) + ' of 5',
       pfCards: PF_ITEMS.map(function (p, i) {
         var d = (i - s.pf + PFN) % PFN; if (d > PFN / 2) d -= PFN; var a = Math.abs(d);
-        return { name: p.name, sub: p.sub || 'E&B Health', src: p.src, alt: a === 0 ? p.alt : '',
+        return { name: p.name, sub: p.sub || 'E&B Health', hasFlag: !!p.flag, flag: p.flag || '', geo: p.geo || '', src: p.src, alt: a === 0 ? p.alt : '',
           cls: 'pfc-card' + (a === 0 ? ' on' : '') + (a >= 2 ? ' far' : '') + (a > 2 ? ' gone' : ''),
           style: 'transform: translateX(calc(var(--pw) * ' + (0.58 * d) + ')) scale(' + (1 - 0.16 * a) + ') rotateY(' + (-12 * d) + 'deg); z-index: ' + (10 - a) + '; opacity: ' + (a === 2 ? 0.55 : a > 2 ? 0 : 1),
           go: function () { self.setState({ pf: i }); }, label: a === 0 ? p.name : 'Show ' + p.name,
