@@ -1232,8 +1232,11 @@ body{background:var(--ivory)}
 /* qa3 fixes */
 @media(max-width:767px){
  .tiles>.tile:last-child{grid-column:1/-1}
- .dotb{width:44px;height:44px}
- .arr{width:44px;height:44px}
+ .dotb{width:30px;height:44px;flex:none}
+ .dotb span{flex:none}
+ .arr{width:44px;height:44px;flex:none}
+ .pfc-ctrl{gap:6px}
+ .dots{gap:2px}
  .ld-more summary,.textlink{position:relative}
  .ld-more summary::before,.textlink::before{content:"";position:absolute;left:0;right:0;top:-12px;bottom:-12px}
  .linkbtn{display:inline-block;padding:12px 0}
