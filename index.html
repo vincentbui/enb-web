@@ -1254,42 +1254,18 @@ body{background:var(--ivory)}
 .mkc>div{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:16px 18px}
 .mkc b{display:block;font-family:'Plus Jakarta Sans',Inter,sans-serif;font-weight:800;font-size:clamp(26px,3vw,34px);letter-spacing:-.03em;line-height:1;color:#E2C07E}
 .mkc span{display:block;margin-top:8px;font-size:13px;color:rgba(255,255,255,.8)}
-.pfo{margin-top:56px;padding-top:40px;border-top:1px solid rgba(255,255,255,.12)}
-.pfo-h{margin:0 0 24px;font-family:'Plus Jakarta Sans',Inter,sans-serif;font-weight:700;font-size:clamp(26px,3vw,36px);letter-spacing:-.03em;color:#fff}
-.pfo-h em{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:400;color:#E2C07E}
-.pfo-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
-@media(min-width:768px){.pfo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(min-width:1280px){.pfo-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.pfo-card{display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:linear-gradient(150deg,rgba(22,48,90,.86),rgba(7,20,40,.94));border:1px solid rgba(226,192,126,.3);box-shadow:0 24px 60px rgba(2,8,20,.45)}
-.pfo-img{aspect-ratio:4/3;background:radial-gradient(80% 70% at 50% 20%,rgba(45,98,240,.3),rgba(5,14,31,.92) 72%)}
-.pfo-img img{width:100%;height:100%;object-fit:cover;display:block}
-.pfo-body{padding:22px;display:flex;flex-direction:column;gap:16px}
-.pfo-name{margin:0;font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:clamp(26px,2.4vw,32px);line-height:1.1;letter-spacing:-.02em;color:#fff}
-.pfo-body .of-btn{align-self:flex-start}
 /* qa5: tip below map on mobile, justify refinements, offers grid */
+.pfc-card.gone{pointer-events:none;visibility:hidden}
+.pfc-cap small{line-height:1.35}
+.pfc-num{white-space:nowrap;flex:none}
+@media(max-width:767px){.pfc-ctrl{flex-wrap:wrap;row-gap:10px}.pfc-ctrl .dots{order:5;flex:0 0 100%;flex-wrap:wrap}}
 @media(max-width:899px){.tip{position:static;max-width:none;margin-top:10px}}
 @media(max-width:767px){
  .ld .role,.ld .bio p.role,.ld .bio p.ld-tag,.ld-tag{text-align:left;-webkit-hyphens:manual;hyphens:manual}
- #about .lead,.ld .bio p,.ld .ld-more p{text-wrap:pretty}
+ #about .lead,.ld .bio p,.ld .ld-more p{text-wrap:wrap;text-align:justify;text-align-last:left}
 }
-@media(max-width:420px){
- #about .lead,.ld .bio p,.ld .ld-more p{text-align:left}
-}
-.pfo-img{position:relative;overflow:hidden;min-height:0}
-.pfo-img img{position:absolute;inset:0;z-index:1;color:transparent;font-size:0}
 .wm{min-width:0}
 @media(max-width:767px){.wm{min-height:24px}}
-@media(max-width:400px){.pfo .of-tile{padding:12px 8px}.pfo .of-tile b{font-size:14px}}
-.pfo .of-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
-.pfo .of-tile{padding:12px 12px}
-.pfo .of-tile b{font-size:15px;letter-spacing:0;white-space:nowrap}
-@media(min-width:768px){.pfo-card:last-child:nth-child(odd){grid-column:1/-1}.pfo-card:last-child:nth-child(odd) .pfo-img{aspect-ratio:16/7}}
-@media(min-width:1280px){
- .pfo-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
- .pfo-card,.pfo-card:last-child:nth-child(odd){grid-column:span 2}
- .pfo-grid>.pfo-card:nth-child(n+4){grid-column:span 3}
- .pfo-card:nth-child(n+4) .pfo-img,.pfo-card:last-child:nth-child(odd) .pfo-img{aspect-ratio:16/7}
-}
 
 /* first-visit loading screen */
 .ldscr{position:fixed;inset:0;z-index:400;display:flex;align-items:center;justify-content:center;background:radial-gradient(40% 40% at 50% 44%,rgba(201,168,106,.14),rgba(201,168,106,0) 70%),#fff;transition:opacity .6s var(--ease),visibility .6s}
@@ -1378,7 +1354,7 @@ body{background:var(--ivory)}
 </div>
 <div class="hz-meta a-fade-up d700" role="list" aria-label="Group at a glance">
 <div role="listitem"><b>7</b><span>Asia-Pacific markets</span></div>
-<div role="listitem"><b>7</b><span>Active LATAM markets</span></div>
+<div role="listitem"><b>LATAM</b><span>Active markets</span></div>
 <div role="listitem"><b>2018</b><span>Founded</span></div>
 </div>
 </div>
@@ -1457,7 +1433,7 @@ body{background:var(--ivory)}
 <div class="stats" role="list" aria-label="Neyu Group at a glance">
 <div class="stat" role="listitem"><b>2018</b><span>Founded in Vietnam</span></div>
 <div class="stat" role="listitem"><b>7</b><span>Asia-Pacific markets</span></div>
-<div class="stat" role="listitem"><b>7</b><span>Active LATAM markets</span></div>
+<div class="stat" role="listitem"><b>LATAM</b><span>Active markets</span></div>
 <div class="stat" role="listitem"><b>~1,000</b><span>Team members</span></div>
 </div>
 </div>
@@ -1555,7 +1531,7 @@ body{background:var(--ivory)}
 <!-- GLOBAL MARKETS -->
 <section class="sec on-navy" id="markets" aria-labelledby="km-h" style="background: radial-gradient(60% 45% at 50% 52%, rgba(90,140,230,0.12) 0%, rgba(60,110,200,0) 70%), radial-gradient(40% 40% at 88% 12%, rgba(201,168,106,0.2) 0%, rgba(201,168,106,0) 70%), linear-gradient(90deg, #071428 0%, #0D2548 28%, #123461 50%, #0D2548 72%, #071428 100%)">
 <div class="wrap">
-<div class="sec-head"><div class="h2c"><p class="eyebrow">Global Market Presence</p><h2 class="h2" id="km-h">Seven Markets. <em>One Global Vision.</em></h2><p class="sub">New Zealand, Vietnam, Indonesia, Thailand, Malaysia, the Philippines and India — plus established operations across 7 markets in Latin America.</p></div></div>
+<div class="sec-head"><div class="h2c"><p class="eyebrow">Global Market Presence</p><h2 class="h2" id="km-h">Seven Markets. <em>One Global Vision.</em></h2><p class="sub">New Zealand, Vietnam, Indonesia, Thailand, Malaysia, the Philippines and India — plus established, active operations in Latin America.</p></div></div>
 <div class="kgrid full" style="margin-top: 36px">
 <div>
 <div class="mapwrap">
@@ -1585,7 +1561,7 @@ body{background:var(--ivory)}
 <div class="legend">
 <span><i class="lh" aria-hidden="true"></i>New Zealand · Home market</span>
 <span><i class="lna" aria-hidden="true"></i>Asia · 6 markets</span>
-<span><i class="lla" aria-hidden="true"></i>Latin America (LATAM) · 7 active markets</span>
+<span><i class="lla" aria-hidden="true"></i>Latin America (LATAM) · Active markets</span>
 <span style="color: rgba(255,255,255,0.6)">Tap or hover a marker for details.</span>
 </div>
 <div class="mkc" role="list" aria-label="Customers by market">
@@ -1594,7 +1570,7 @@ body{background:var(--ivory)}
 <div role="listitem"><b>9.4M</b><span>Indonesia</span></div>
 <div role="listitem"><b>7M</b><span>Malaysia</span></div>
 <div role="listitem"><b>800K</b><span>Philippines</span></div>
-<div role="listitem"><b>7</b><span>Active LATAM markets</span></div>
+<div role="listitem"><b>LATAM</b><span>Active markets</span></div>
 </div>
 </div>
 
@@ -1676,7 +1652,7 @@ body{background:var(--ivory)}
 <div class="catrow"><div class="catc"><img src="./assets/49acb5844baa87ce4f21cf588bf79d29.jpg" alt="" aria-hidden="true" loading="lazy"><div><b>Health &amp; Wellness</b><span>General wellness · Joint &amp; bone · Cardiovascular · Specialized support</span></div></div><div class="catc"><img src="./assets/3c3b9c33f78ebc0c387933192d937a63.jpg" alt="" aria-hidden="true" loading="lazy"><div><b>Nutrition &amp; Supplements</b><span>Vitamins &amp; minerals · Supplements · Plant-based · Functional nutrition</span></div></div><div class="catc"><img src="./assets/b0ede46a75d4798c77e923e2ede33f30.jpg" alt="" aria-hidden="true" loading="lazy"><div><b>Beauty &amp; Personal Care</b><span>Skincare · Beauty supplements · Personal care · Beauty &amp; wellness</span></div></div></div>
 <div class="pfc" role="region" aria-roledescription="carousel" aria-label="E&amp;B Health product portfolio" onMouseEnter="{{pfHoverOn}}" onMouseLeave="{{pfHoverOff}}" onTouchStart="{{pfTouchStart}}" onTouchEnd="{{pfTouchEnd}}">
 <div class="pfc-stage">
-<sc-for list="{{pfCards}}" as="c" hint-placeholder-count="5"><button type="button" class="{{c.cls}}" style="{{c.style}}" onClick="{{c.go}}" aria-label="{{c.label}}" aria-current="{{c.cur}}" tabindex="{{c.tab}}"><span class="pfc-img"><img src="{{c.src}}" alt="{{c.alt}}" width="960" height="720" loading="lazy"></span><span class="pfc-cap"><img src="./assets/671d17b9a09b17bcb6d6dbbfdfa79357.png" alt="" aria-hidden="true"><span><b>{{c.name}}</b><small>E&amp;B Health</small></span><span class="pfc-num">{{c.num}}</span></span></button></sc-for>
+<sc-for list="{{pfCards}}" as="c" hint-placeholder-count="5"><button type="button" class="{{c.cls}}" style="{{c.style}}" onClick="{{c.go}}" aria-label="{{c.label}}" aria-current="{{c.cur}}" tabindex="{{c.tab}}"><span class="pfc-img"><img src="{{c.src}}" alt="{{c.alt}}" width="960" height="720" loading="lazy"></span><span class="pfc-cap"><img src="./assets/671d17b9a09b17bcb6d6dbbfdfa79357.png" alt="" aria-hidden="true"><span><b>{{c.name}}</b><small>{{c.sub}}</small></span><span class="pfc-num">{{c.num}}</span></span></button></sc-for>
 </div>
 <div class="pfc-ctrl">
 <button type="button" class="arr" aria-label="Previous product" onClick="{{pfPrev}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg></button>
@@ -1685,77 +1661,6 @@ body{background:var(--ivory)}
 <button type="button" class="arr" aria-label="{{pfPPLabel}}" onClick="{{pfToggle}}"><sc-if value="{{pfPaused}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="width: 14px; height: 14px"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg></sc-if><sc-if value="{{pfPlaying}}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="width: 14px; height: 14px"><rect x="14" y="4" width="4" height="16" rx="1"></rect><rect x="6" y="4" width="4" height="16" rx="1"></rect></svg></sc-if></button>
 </div>
 <p class="sr-only" aria-live="polite">{{pfLive}}</p>
-</div>
-<div class="pfo" aria-labelledby="pfo-h">
-<p class="of-pill"><i aria-hidden="true"></i>Top Performing Offers</p>
-<h3 class="pfo-h" id="pfo-h">In-house <em>Offers</em></h3>
-<div class="pfo-grid">
-<article class="pfo-card">
-<div class="pfo-img"><img src="https://upgo-network.vincentbui87.chatgpt.site/offer-01.png?v=real-1" alt="Megamove390-id box and bottle" loading="lazy" width="640" height="480"></div>
-<div class="pfo-body">
-<div class="of-tags"><span class="of-cat">Bone &amp; Joint</span><span class="of-rank"><i aria-hidden="true"></i>TOP 1</span></div>
-<h4 class="pfo-name">Megamove390-id</h4>
-<div class="of-tiles">
-<div class="of-tile"><small>PAYOUT</small><b>$24–28</b></div>
-<div class="of-tile hl"><small>AR%</small><b>30–35%</b></div>
-<div class="of-tile"><small>GEO</small><b>Indonesia</b></div>
-</div>
-<a class="of-btn" href="#partnership-inquiry">Start Earning <span aria-hidden="true">↗</span></a>
-</div>
-</article>
-<article class="pfo-card">
-<div class="pfo-img"><img src="https://upgo-network.vincentbui87.chatgpt.site/offer-02.png?v=real-1" alt="Protolite-th product box and bottle" loading="lazy" width="640" height="480"></div>
-<div class="pfo-body">
-<div class="of-tags"><span class="of-cat">Prostate</span><span class="of-rank"><i aria-hidden="true"></i>TOP 2</span></div>
-<h4 class="pfo-name">Protolite-th</h4>
-<div class="of-tiles">
-<div class="of-tile"><small>PAYOUT</small><b>$26–30</b></div>
-<div class="of-tile hl"><small>AR%</small><b>30–35%</b></div>
-<div class="of-tile"><small>GEO</small><b>Thailand</b></div>
-</div>
-<a class="of-btn" href="#partnership-inquiry">Start Earning <span aria-hidden="true">↗</span></a>
-</div>
-</article>
-<article class="pfo-card">
-<div class="pfo-img"><img src="https://upgo-network.vincentbui87.chatgpt.site/offer-03.png?v=real-1" alt="Detarin-th product box and bottle" loading="lazy" width="640" height="480"></div>
-<div class="pfo-body">
-<div class="of-tags"><span class="of-cat">Parasites</span><span class="of-rank"><i aria-hidden="true"></i>TOP 3</span></div>
-<h4 class="pfo-name">Detarin-th</h4>
-<div class="of-tiles">
-<div class="of-tile"><small>PAYOUT</small><b>$26–30</b></div>
-<div class="of-tile hl"><small>AR%</small><b>35–40%</b></div>
-<div class="of-tile"><small>GEO</small><b>Thailand</b></div>
-</div>
-<a class="of-btn" href="#partnership-inquiry">Start Earning <span aria-hidden="true">↗</span></a>
-</div>
-</article>
-<article class="pfo-card">
-<div class="pfo-img"><img src="https://upgo-network.vincentbui87.chatgpt.site/offer-04.png?v=real-1" alt="Bonivita-my product box and bottle" loading="lazy" width="640" height="480"></div>
-<div class="pfo-body">
-<div class="of-tags"><span class="of-cat">Bone &amp; Joint</span><span class="of-rank"><i aria-hidden="true"></i>TOP 4</span></div>
-<h4 class="pfo-name">Bonivita-my</h4>
-<div class="of-tiles">
-<div class="of-tile"><small>PAYOUT</small><b>$24–28</b></div>
-<div class="of-tile hl"><small>AR%</small><b>35–40%</b></div>
-<div class="of-tile"><small>GEO</small><b>Malaysia</b></div>
-</div>
-<a class="of-btn" href="#partnership-inquiry">Start Earning <span aria-hidden="true">↗</span></a>
-</div>
-</article>
-<article class="pfo-card">
-<div class="pfo-img"><img src="https://upgo-network.vincentbui87.chatgpt.site/offer-05.png?v=real-3" alt="Urafirin-my product box and bottle" loading="lazy" width="640" height="480"></div>
-<div class="pfo-body">
-<div class="of-tags"><span class="of-cat">Prostate</span><span class="of-rank"><i aria-hidden="true"></i>TOP 5</span></div>
-<h4 class="pfo-name">Urafirin-my</h4>
-<div class="of-tiles">
-<div class="of-tile"><small>PAYOUT</small><b>$24–28</b></div>
-<div class="of-tile hl"><small>AR%</small><b>30–35%</b></div>
-<div class="of-tile"><small>GEO</small><b>Malaysia</b></div>
-</div>
-<a class="of-btn" href="#partnership-inquiry">Start Earning <span aria-hidden="true">↗</span></a>
-</div>
-</article>
-</div>
 </div>
 </div>
 </section>
@@ -1880,7 +1785,7 @@ var MARKETS = {
   my: { name: 'Malaysia · Asia', text: 'Neyu office in Petaling Jaya. 7M customers.' },
   ph: { name: 'Philippines · Asia', text: 'Neyu office in Pasig City. 800K customers.' },
   in: { name: 'India · Asia', text: 'Neyu office in Thane.' },
-  la: { name: 'Latin America · LATAM', text: 'Established operations across 7 active markets in Latin America.' },
+  la: { name: 'Latin America · LATAM', text: 'Established, active operations in Latin America.' },
   nz: { name: 'New Zealand · Home market', text: 'E & B New Zealand Limited is registered in Whangarei, New Zealand.' }
 };
 var PF_ITEMS = [
@@ -1888,8 +1793,14 @@ var PF_ITEMS = [
   { name: 'KiwiGreen Complex5', src: './assets/905490301823b9ecbc2f2fcd2540a078.jpg', alt: 'KiwiGreen Complex5 box and sachet with kiwifruit on moss' },
   { name: 'KiwiGold Probiotics', src: './assets/15e70b2bb2c95abd54ff2494435b9bbd.jpg', alt: 'KiwiGold Probiotics bottle with white blossoms on moss' },
   { name: 'Fibervital', src: './assets/e63012080b8ffe0fa7333270075baf28.jpg', alt: 'Fibervital boxes and sachets on a mossy rock' },
-  { name: 'Enotolic', src: './assets/e3a6c57b026328e5f8acd033c950fa49.jpg', alt: 'Enotolic box and bottle with green grapes on moss' }
+  { name: 'Enotolic', src: './assets/e3a6c57b026328e5f8acd033c950fa49.jpg', alt: 'Enotolic box and bottle with green grapes on moss' },
+  { name: 'Megamove390-id', sub: 'Top 1 · Indonesia · $24–28 · AR 30–35%', src: 'https://upgo-network.vincentbui87.chatgpt.site/offer-01.png?v=real-1', alt: 'Megamove390-id product box and bottle' },
+  { name: 'Protolite-th', sub: 'Top 2 · Thailand · $26–30 · AR 30–35%', src: 'https://upgo-network.vincentbui87.chatgpt.site/offer-02.png?v=real-1', alt: 'Protolite-th product box and bottle' },
+  { name: 'Detarin-th', sub: 'Top 3 · Thailand · $26–30 · AR 35–40%', src: 'https://upgo-network.vincentbui87.chatgpt.site/offer-03.png?v=real-1', alt: 'Detarin-th product box and bottle' },
+  { name: 'Bonivita-my', sub: 'Top 4 · Malaysia · $24–28 · AR 35–40%', src: 'https://upgo-network.vincentbui87.chatgpt.site/offer-04.png?v=real-1', alt: 'Bonivita-my product box and bottle' },
+  { name: 'Urafirin-my', sub: 'Top 5 · Malaysia · $24–28 · AR 30–35%', src: 'https://upgo-network.vincentbui87.chatgpt.site/offer-05.png?v=real-3', alt: 'Urafirin-my product box and bottle' }
 ];
+var PFN = PF_ITEMS.length;
 var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 var URL_RE = /^(https?:\/\/)?([a-z0-9-]+\.)+[a-z]{2,}(:\d+)?(\/\S*)?$/i;
 class Component extends DCLogic {
@@ -1933,7 +1844,7 @@ class Component extends DCLogic {
       if (act !== self.state.active || (y > 8) !== self.state.scrolled || drawn !== self.state.drawn) self.setState({ active: act, scrolled: y > 8, drawn: drawn });
     };
     window.addEventListener('scroll', this.onScroll, { passive: true });
-    this.pfTimer = setInterval(function () { var st = self.state; if (self.rm || st.pfPaused || st.pfHover) return; self.setState({ pf: (st.pf + 1) % 5 }); }, 4200);
+    this.pfTimer = setInterval(function () { var st = self.state; if (self.rm || st.pfPaused || st.pfHover) return; self.setState({ pf: (st.pf + 1) % PFN }); }, 4200);
     this.ofTimer = setInterval(function () { var st = self.state; if (self.rm || st.ofHover) return; self.setState({ of: (st.of + 1) % 5 }); }, 5200);
     if (this.state.ld === 0) {
       try { window.sessionStorage.setItem('eb_loaded', '1'); } catch (e) {}
@@ -2067,24 +1978,24 @@ class Component extends DCLogic {
       ofTouchEnd: function (e) { if (self.ofX == null || !e.changedTouches || !e.changedTouches[0]) return; var dx = e.changedTouches[0].clientX - self.ofX; self.ofX = null; if (Math.abs(dx) > 40) self.setState({ of: (self.state.of + (dx < 0 ? 1 : 4)) % 5 }); },
       ofLive: 'Offer ' + (s.of + 1) + ' of 5',
       pfCards: PF_ITEMS.map(function (p, i) {
-        var d = (i - s.pf + 5) % 5; if (d > 2) d -= 5; var a = Math.abs(d);
-        return { name: p.name, src: p.src, alt: a === 0 ? p.alt : '',
-          cls: 'pfc-card' + (a === 0 ? ' on' : '') + (a === 2 ? ' far' : ''),
-          style: 'transform: translateX(calc(var(--pw) * ' + (0.58 * d) + ')) scale(' + (1 - 0.16 * a) + ') rotateY(' + (-12 * d) + 'deg); z-index: ' + (10 - a) + '; opacity: ' + (a === 2 ? 0.55 : 1),
+        var d = (i - s.pf + PFN) % PFN; if (d > PFN / 2) d -= PFN; var a = Math.abs(d);
+        return { name: p.name, sub: p.sub || 'E&B Health', src: p.src, alt: a === 0 ? p.alt : '',
+          cls: 'pfc-card' + (a === 0 ? ' on' : '') + (a >= 2 ? ' far' : '') + (a > 2 ? ' gone' : ''),
+          style: 'transform: translateX(calc(var(--pw) * ' + (0.58 * d) + ')) scale(' + (1 - 0.16 * a) + ') rotateY(' + (-12 * d) + 'deg); z-index: ' + (10 - a) + '; opacity: ' + (a === 2 ? 0.55 : a > 2 ? 0 : 1),
           go: function () { self.setState({ pf: i }); }, label: a === 0 ? p.name : 'Show ' + p.name,
-          cur: a === 0 ? 'true' : 'false', tab: a === 0 ? '0' : '-1', num: '0' + (i + 1) + ' / 05' };
+          cur: a === 0 ? 'true' : 'false', tab: a === 0 ? '0' : '-1', num: ('0' + (i + 1)).slice(-2) + ' / ' + ('0' + PFN).slice(-2) };
       }),
       pfDots: PF_ITEMS.map(function (p, i) { return { cls: s.pf === i ? 'dotb on' : 'dotb', label: 'Show ' + p.name, pressed: s.pf === i ? 'true' : 'false', go: function () { self.setState({ pf: i }); } }; }),
-      pfPrev: function () { self.setState({ pf: (self.state.pf + 4) % 5 }); },
-      pfNext: function () { self.setState({ pf: (self.state.pf + 1) % 5 }); },
+      pfPrev: function () { self.setState({ pf: (self.state.pf + PFN - 1) % PFN }); },
+      pfNext: function () { self.setState({ pf: (self.state.pf + 1) % PFN }); },
       pfPaused: s.pfPaused, pfPlaying: !s.pfPaused,
       pfPPLabel: s.pfPaused ? 'Play product carousel' : 'Pause product carousel',
       pfToggle: function () { self.setState({ pfPaused: !self.state.pfPaused }); },
       pfHoverOn: function () { if (!self.state.pfHover) self.setState({ pfHover: true }); },
       pfHoverOff: function () { if (self.state.pfHover) self.setState({ pfHover: false }); },
       pfTouchStart: function (e) { self.pfX = e.touches && e.touches[0] ? e.touches[0].clientX : null; },
-      pfTouchEnd: function (e) { if (self.pfX == null || !e.changedTouches || !e.changedTouches[0]) return; var dx = e.changedTouches[0].clientX - self.pfX; self.pfX = null; if (Math.abs(dx) > 40) self.setState({ pf: (self.state.pf + (dx < 0 ? 1 : 4)) % 5 }); },
-      pfLive: 'Showing ' + PF_ITEMS[s.pf].name + ', ' + (s.pf + 1) + ' of 5',
+      pfTouchEnd: function (e) { if (self.pfX == null || !e.changedTouches || !e.changedTouches[0]) return; var dx = e.changedTouches[0].clientX - self.pfX; self.pfX = null; if (Math.abs(dx) > 40) self.setState({ pf: (self.state.pf + (dx < 0 ? 1 : PFN - 1)) % PFN }); },
+      pfLive: 'Showing ' + PF_ITEMS[s.pf].name + ', ' + (s.pf + 1) + ' of ' + PFN,
       closeAnn: function () { self.setState({ annOpen: false }); },
       pt0: s.pt === 0, pt1: s.pt === 1, pt2: s.pt === 2, pt3: s.pt === 3,
       ptPrev: function () { self.setState({ pt: (self.state.pt + 3) % 4 }); },
