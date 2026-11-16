@@ -473,11 +473,14 @@ img{max-width:100%;display:block}
 .ld-commit{margin-top:28px;text-align:center}
 .ld-commit-h{margin:0 0 22px;line-height:1.4;font-size:12px;font-weight:700;letter-spacing:.14em;color:#7E6029}
 @media(max-width:1023px){.ld-wrap{padding-bottom:clamp(90px,22vw,150px)}}
-.ld .ld-commit{margin-top:34px}
-.ld .ld-commit .ld-commit-h{margin:0 0 22px;text-align:center;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(17px,2.1vw,21px);line-height:1.5;letter-spacing:0;text-transform:none;color:#fff;text-shadow:none;padding:26px 26px 24px;border-radius:22px;background:radial-gradient(120% 140% at 0% 0%,#1B4686 0%,#0F2A52 55%,#0B1F3A 100%);border:1px solid rgba(226,192,126,.5);box-shadow:0 18px 40px rgba(11,31,58,.28)}
-.ld .ld-commit .ld-commit-h::before{content:"";display:block;width:56px;height:2px;margin:0 auto 16px;border-radius:2px;background:linear-gradient(90deg,#B8893C,#F3DDA6,#B8893C)}
-.ld-commit-row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 10px}
-.ld-commit-row span{padding:10px 18px;border-radius:999px;background:linear-gradient(135deg,#12356B 0%,#0B1F3A 100%);border:1px solid rgba(226,192,126,.7);box-shadow:0 8px 20px rgba(11,31,58,.3);font-size:14px;font-weight:600;color:#fff;white-space:normal}
+.ld .ld-commit{margin-top:34px;padding:22px 22px 22px;border-radius:22px;background:linear-gradient(135deg,#12356B 0%,#0B1F3A 100%);border:1px solid rgba(226,192,126,.45);box-shadow:0 18px 40px rgba(11,31,58,.28);text-align:left}
+.ld .ld-commit .ld-commit-h{margin:0 0 16px;text-align:left;padding:0;background:none;border:0;box-shadow:none;text-shadow:none;display:flex;flex-direction:column;gap:8px}
+.ld .ld-commit .ld-commit-h::before{display:none}
+.ld .ld-commit .ld-commit-h b{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#E2C07E;line-height:1.5}
+.ld .ld-commit .ld-commit-h i{font-family:Inter,sans-serif;font-style:italic;font-weight:400;font-size:15px;line-height:1.5;letter-spacing:0;text-transform:none;color:#fff}
+.ld-commit-row{display:flex;flex-direction:column;gap:10px}
+.ld-commit-row span{display:flex;align-items:center;gap:12px;padding:13px 16px;border-radius:12px;background:rgba(127,162,255,.18);border:1px solid rgba(127,162,255,.35);box-shadow:none;font-size:15px;font-weight:600;color:#fff}
+.ld-commit-row span::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:#E2C07E}
 .flagstrip{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14)}
 .fs-h{margin:0 0 12px;font-size:12px;font-weight:700;letter-spacing:.14em;color:rgba(255,255,255,.85)}
 .fs-row{display:flex;flex-wrap:wrap;gap:10px 18px}
@@ -1720,7 +1723,7 @@ body{background:var(--ivory)}
 </div>
 <div class="ld-cert-txt"><div><b>NASM, USA</b><span>Certified Personal Trainer (CPT)</span></div><div><b>PREKURE New Zealand</b><span>Metabolic Health · Mental Wellbeing · Nutrition · Lifestyle Medicine</span></div></div>
 </div>
-<div class="ld-commit"><p class="ld-commit-h">Her professional journey reflects a commitment to creating long-term value through technology, commerce, and healthier living</p><div class="ld-commit-row"><span>Customer-centric innovation</span><span>Operational excellence</span><span>Sustainable business growth</span></div></div>
+<div class="ld-commit"><p class="ld-commit-h"><b>Her professional journey reflects a commitment to</b><i>creating long-term value through technology, commerce, and healthier living</i></p><div class="ld-commit-row"><span>Customer-centric innovation</span><span>Operational excellence</span><span>Sustainable business growth</span></div></div>
 </div></div>
 <div class="bio">
 <h3>EMILY NGUYEN</h3>
