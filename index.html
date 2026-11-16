@@ -1192,7 +1192,8 @@ body{background:var(--ivory)}
 .cta-panel p{color:#3E4756}
 .cta-panel{background:linear-gradient(135deg,#FFFBF1 0%,#F8EBCB 55%,#EFD9A3 100%);border:1px solid #F0E3C2}
 .cta-panel>img,.cta-panel:before{display:none}
-.cta-panel:after{content:"";position:absolute;right:-90px;bottom:-90px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.65),rgba(255,255,255,0) 70%)}
+.cta-panel:after{content:"";position:absolute;right:-110px;top:50%;width:520px;height:520px;transform:translateY(-50%);border-radius:50%;background:repeating-radial-gradient(circle at center,rgba(181,139,60,.28) 0 1.5px,rgba(181,139,60,0) 1.5px 34px),radial-gradient(circle,rgba(255,255,255,.75) 0 22%,rgba(255,255,255,0) 62%);-webkit-mask-image:radial-gradient(circle,#000 20%,rgba(0,0,0,0) 72%);mask-image:radial-gradient(circle,#000 20%,rgba(0,0,0,0) 72%)}
+@media(max-width:1023px){.cta-panel:after{right:-200px}}
 @media(max-width:1023px){.cta-panel:before{background:linear-gradient(90deg,rgba(248,249,250,.97) 0%,rgba(248,249,250,.93) 70%,rgba(248,249,250,.6) 100%)}}
 /* who we are: logo card left, story right, stats as a full-width strip */
 #about-h + .lead{font-size:18px;line-height:1.7;color:#2B3647}
