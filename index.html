@@ -449,14 +449,22 @@ img{max-width:100%;display:block}
 .pf-range{margin:28px 0 12px;font-size:12px;font-weight:700;letter-spacing:.14em;color:#E2C07E}
 .pf-ing{display:flex;flex-wrap:wrap;gap:8px}
 .pf-ing span{padding:6px 14px;border-radius:999px;background:rgba(247,227,176,.16);border:1px solid rgba(226,192,126,.55);font-size:13px;font-weight:600;color:#F3DDA6}
-.pf-det{max-width:720px;margin:26px auto 0;text-align:center;color:#fff}
-.pf-det-tag{margin:0;display:flex;flex-direction:column;gap:4px;align-items:center}
-.pf-det-tag b{font-family:'Plus Jakarta Sans',Inter,sans-serif;font-size:22px;font-weight:700}
-.pf-det-tag span{font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#E2C07E}
-.pf-det-s{margin:10px 0 0;font-size:16px;font-weight:600;color:rgba(255,255,255,.95)}
+.pf-det{max-width:880px;margin:14px auto 0;text-align:left;color:#fff;background:rgba(255,255,255,.05);border:1px solid rgba(226,192,126,.35);border-radius:20px;padding:18px;box-shadow:0 18px 44px rgba(0,8,25,.35);display:grid;grid-template-columns:minmax(0,1fr);gap:14px;position:relative;z-index:2}
+.pf-det-tag{margin:0;display:flex;flex-direction:column;gap:6px;align-items:flex-start;padding-bottom:14px;position:relative}
+.pf-det-tag::after{content:"";position:absolute;left:0;bottom:0;width:48px;height:2px;border-radius:2px;background:rgba(226,192,126,.6)}
+.pf-det-tag b{font-family:'Playfair Display',serif;font-size:22px;font-weight:600;line-height:1.2;color:#fff}
+.pf-det-tag b span{font:inherit;color:inherit;letter-spacing:inherit;text-transform:none}
+.pf-det-tag>span{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#E2C07E}
+.pf-det-body{min-width:0}
+.pf-det-s{margin:0;font-size:16px;font-weight:600;color:#fff}
 .pf-det-d{margin:10px 0 0;font-size:14.5px;line-height:1.65;color:rgba(255,255,255,.78)}
-.pf-det-c{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.pf-det-c{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-start;margin-top:14px}
 .pf-det-c>span{padding:5px 12px;border-radius:999px;background:rgba(127,162,255,.16);border:1px solid rgba(127,162,255,.5);font-size:12.5px;font-weight:600;color:#CFDDFF}
+@media(min-width:1024px){.pf-det{grid-template-columns:34% minmax(0,1fr);gap:0;padding:24px 28px}
+.pf-det-tag{padding:0 28px 0 0;border-right:1px solid rgba(226,192,126,.35);justify-content:center}
+.pf-det-tag::after{display:none}
+.pf-det-tag b{font-size:28px}
+.pf-det-body{padding-left:28px}}
 .ld-quote{margin:16px 0 0;padding:14px 16px;border-left:3px solid #C9A86A;background:rgba(255,255,255,.7);border-radius:0 12px 12px 0;font-family:'Playfair Display',serif;font-style:italic;font-size:14.5px;line-height:1.6;color:#0B1F3A}
 .ld-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
 .ld-kpis>div{background:#fff;border-radius:14px;padding:14px 12px;text-align:center;box-shadow:0 8px 22px rgba(11,31,58,.06)}
@@ -877,7 +885,7 @@ body{background:var(--ivory)}
 .pf-dark .catc b{color:#fff}.pf-dark .catc span{color:rgba(255,255,255,.7)}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .pfc{position:relative;margin-top:44px}
-.pfc-stage{--pw:clamp(260px,40vw,560px);position:relative;height:calc(var(--pw) * .75 + 96px);perspective:1800px}
+.pfc-stage{--pw:clamp(260px,40vw,560px);position:relative;height:calc(var(--pw) * .75 + 80px);perspective:1800px}
 @media(max-width:1023px){.pfc-stage{--pw:76vw}}
 .pfc-stage::before{content:"";position:absolute;left:50%;top:52%;width:min(80vw,900px);height:70%;transform:translate(-50%,-50%);background:radial-gradient(ellipse,rgba(226,192,126,.32),rgba(226,192,126,0) 70%);filter:blur(24px);animation:hzpulse 4.6s ease-in-out infinite;pointer-events:none}
 .pfc-card{position:absolute;left:50%;top:6px;width:var(--pw);margin-left:calc(var(--pw) / -2);padding:0;border:0;background:#fff;border-radius:24px;overflow:hidden;cursor:pointer;text-align:left;font:inherit;box-shadow:0 18px 40px rgba(0,8,25,.35);filter:brightness(.72) saturate(.85);transition:transform .75s cubic-bezier(.16,1,.3,1),opacity .6s,box-shadow .6s,filter .6s}
@@ -891,7 +899,7 @@ body{background:var(--ivory)}
 .pfc-cap small{display:block;font-size:12px;color:#5B6472;letter-spacing:.06em}
 .pfc-num{margin-left:auto;font-family:'Plus Jakarta Sans',Inter,sans-serif;font-weight:600;font-size:13px;color:#7E6029}
 @media(max-width:1023px){.pfc-card.far{opacity:0!important;pointer-events:none}.pfc-cap{padding:12px 14px}.pfc-cap b{font-size:15px}}
-.pfc-ctrl{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:26px}
+.pfc-ctrl{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:22px}
 .pf-dark .arr{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.25);color:#fff;width:44px;height:44px}
 .pf-dark .arr:hover{border-color:#E2C07E;color:#E2C07E}
 .pf-dark .dotb span{background:rgba(255,255,255,.3)}
@@ -1359,7 +1367,7 @@ body{background:var(--ivory)}
 /* qa5: tip below map on mobile, justify refinements, offers grid */
 .pfc-card.gone{pointer-events:none;visibility:hidden}
 .pfc-cap small{line-height:1.35}
-.pfc-num{white-space:nowrap;flex:none}
+.pfc-num{white-space:nowrap;flex:none;display:none}
 .pfc-cap small .pfc-fl{display:inline-block;width:20px;height:14px;border-radius:2px;vertical-align:-2px;margin-right:7px;box-shadow:0 0 0 1px rgba(11,31,58,.18)}
 .hz-meta span{line-height:1.3}
 .hz-meta{display:grid;grid-template-columns:repeat(2,1fr);width:100%;max-width:520px;row-gap:22px}
@@ -1775,17 +1783,19 @@ body{background:var(--ivory)}
 <div class="pfc-stage">
 <sc-for list="{{pfCards}}" as="c" hint-placeholder-count="5"><button type="button" class="{{c.cls}}" style="{{c.style}}" onClick="{{c.go}}" aria-label="{{c.label}}" aria-current="{{c.cur}}" tabindex="{{c.tab}}"><span class="pfc-img"><img src="{{c.src}}" alt="{{c.alt}}" width="960" height="720" loading="lazy"></span><span class="pfc-cap"><img src="./assets/671d17b9a09b17bcb6d6dbbfdfa79357.png" alt="" aria-hidden="true"><span><b>{{c.name}}</b><small><sc-if value="{{c.hasFlag}}" hint-placeholder-val="{{ false }}"><img class="pfc-fl" src="{{c.flag}}" alt="{{c.geo}}" width="20" height="14"></sc-if>{{c.sub}}</small></span><span class="pfc-num">{{c.num}}</span></span></button></sc-for>
 </div>
+<div class="pf-det" aria-live="polite">
+<p class="pf-det-tag"><b>{{pfDet.name}}</b><span>{{pfDet.market}} · {{pfDet.tag}}</span></p>
+<div class="pf-det-body">
+<p class="pf-det-s">{{pfDet.short}}</p>
+<sc-if value="{{pfDet.hasDetail}}" hint-placeholder-val="{{ true }}"><p class="pf-det-d">{{pfDet.detail}}</p></sc-if>
+<sc-if value="{{pfDet.hasChips}}" hint-placeholder-val="{{ true }}"><div class="pf-det-c"><sc-for list="{{pfDet.chips}}" as="c" hint-placeholder-count="3"><span>{{c.t}}</span></sc-for></div></sc-if>
+</div>
+</div>
 <div class="pfc-ctrl">
 <button type="button" class="arr" aria-label="Previous product" onClick="{{pfPrev}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg></button>
 <div class="dots" style="margin-top: 0"><sc-for list="{{pfDots}}" as="d" hint-placeholder-count="5"><button type="button" class="{{d.cls}}" aria-label="{{d.label}}" aria-pressed="{{d.pressed}}" onClick="{{d.go}}"><span></span></button></sc-for></div>
 <button type="button" class="arr" aria-label="Next product" onClick="{{pfNext}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button>
 <button type="button" class="arr" aria-label="{{pfPPLabel}}" onClick="{{pfToggle}}"><sc-if value="{{pfPaused}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="width: 14px; height: 14px"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg></sc-if><sc-if value="{{pfPlaying}}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="width: 14px; height: 14px"><rect x="14" y="4" width="4" height="16" rx="1"></rect><rect x="6" y="4" width="4" height="16" rx="1"></rect></svg></sc-if></button>
-</div>
-<div class="pf-det" aria-live="polite">
-<p class="pf-det-tag"><b>{{pfDet.name}}</b><span>{{pfDet.market}} · {{pfDet.tag}}</span></p>
-<p class="pf-det-s">{{pfDet.short}}</p>
-<sc-if value="{{pfDet.hasDetail}}" hint-placeholder-val="{{ true }}"><p class="pf-det-d">{{pfDet.detail}}</p></sc-if>
-<sc-if value="{{pfDet.hasChips}}" hint-placeholder-val="{{ true }}"><div class="pf-det-c"><sc-for list="{{pfDet.chips}}" as="c" hint-placeholder-count="3"><span>{{c.t}}</span></sc-for></div></sc-if>
 </div>
 <p class="sr-only" aria-live="polite">{{pfLive}}</p>
 </div>
