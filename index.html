@@ -1146,8 +1146,8 @@ body{background:var(--ivory)}
 .cl2-img{position:relative;width:100%;max-width:520px}
 .collab2 img{display:block;width:100%;max-width:520px;height:auto}
 .rg{position:absolute;font-style:normal;font-family:Arial,sans-serif;font-weight:700;font-size:13px;line-height:1;color:#0B1F3A}
-.rg.r1{left:44.5%;top:40%}
-.rg.r2{left:87%;top:47%;color:#7E6029}
+.rg.r1{left:calc(39.7% - 4px);top:calc(29.4% - 7px)}
+.rg.r2{left:calc(80.5% - 4px);top:calc(26.9% - 7px);color:#7E6029}
 .cl2-cap .k{margin:0;font-family:'Plus Jakarta Sans',Inter,sans-serif;font-weight:700;font-size:12px;letter-spacing:.22em;color:#7E6029}
 .cl2-cap .v{margin:6px 0 0;font-family:'Plus Jakarta Sans',Inter,sans-serif;font-weight:600;font-size:16px;color:#0B1F3A}
 
@@ -1163,6 +1163,25 @@ body{background:var(--ivory)}
 /* ===== Neyu markets map + founder certs ===== */
 .wroute.nb{stroke:#7FA2FF;filter:drop-shadow(0 0 4px rgba(110,150,255,.85))}
 .wm.T{flex-direction:column-reverse;gap:6px;transform:translate(-50%,calc(-100% + 9px))}
+
+.wm.wm .p[class*=" f-"]{width:26px;height:26px;border-radius:50%;border:2px solid #fff;background-color:#fff;background-size:cover;background-position:center;box-shadow:0 0 0 3px rgba(255,255,255,.18),0 4px 12px rgba(0,0,0,.35);animation:none}
+.wm.wm:hover .p[class*=" f-"],.wm.wm[aria-pressed=true] .p[class*=" f-"]{box-shadow:0 0 0 4px rgba(255,255,255,.3),0 6px 16px rgba(0,0,0,.4)}
+.wm{transform:translate(-13px,-50%)}.wm.L{transform:translate(calc(-100% + 13px),-50%)}.wm.T{transform:translate(-50%,calc(-100% + 13px))}
+.wm.wm .p.f-vn{background-image:url(./assets/flags/vn.svg)}
+.wm.wm .p.f-th{background-image:url(./assets/flags/th.svg)}
+.wm.wm .p.f-my{background-image:url(./assets/flags/my.svg)}
+.wm.wm .p.f-id{background-image:url(./assets/flags/id.svg)}
+.wm.wm .p.f-ph{background-image:url(./assets/flags/ph.svg)}
+.wm.wm .p.f-in{background-image:url(./assets/flags/in.svg)}
+.wm.wm .p.f-co{background-image:url(./assets/flags/co.svg)}
+.wm.wm .p.f-pe{background-image:url(./assets/flags/pe.svg)}
+.wm.wm .p.f-nz{background-image:url(./assets/flags/nz.svg)}
+
+.fs-row{gap:8px 8px;align-items:center}
+.fs-row span{padding:5px 14px 5px 5px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.22);font-size:12px;letter-spacing:.06em;gap:8px;color:#fff}
+.fs-row img{width:28px;height:28px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px rgba(255,255,255,.9)}
+.fs-row span:last-child{margin-left:6px;position:relative}
+.fs-row span:last-child::before{content:"";position:absolute;left:-8px;top:-3px;bottom:-3px;width:1px;background:rgba(255,255,255,.3)}
 .wm.nb .p,.wm.hq .p,.wm.exp .p{width:18px;height:18px;background:#5B86FF;border:2px solid #DCE6FF;animation-name:wpulsen}
 .wm.hq[aria-pressed=true] .nm,.wm.exp[aria-pressed=true] .nm{border-color:#7FA2FF;color:#BFD0FF}
 @keyframes wpulsen{0%,100%{box-shadow:0 0 0 4px rgba(91,134,255,.25),0 0 12px rgba(91,134,255,.7)}50%{box-shadow:0 0 0 10px rgba(91,134,255,0),0 0 26px rgba(91,134,255,1)}}
@@ -1645,15 +1664,15 @@ body{background:var(--ivory)}
 <path class="wroute exp" d="M578.9 328.9 Q1040.0 170.0 1427.0 431.0"></path>
 <path class="wroute exp" d="M578.9 328.9 Q1060.0 215.0 1443.0 556.0"></path>
 </svg>
-<button type="button" class="wm nb T" style="left: 36.18%; top: 43.27%" aria-pressed="{{mp.vn}}" onClick="{{pick.vn}}" onFocus="{{pick.vn}}" onMouseEnter="{{pick.vn}}" aria-label="Vietnam — Asia market"><span class="p" aria-hidden="true"></span><span class="nm">Vietnam</span></button>
-<button type="button" class="wm nb L" style="left: 34.49%; top: 48.43%" aria-pressed="{{mp.th}}" onClick="{{pick.th}}" onFocus="{{pick.th}}" onMouseEnter="{{pick.th}}" aria-label="Thailand — Asia market"><span class="p" aria-hidden="true"></span><span class="nm">Thailand</span></button>
-<button type="button" class="wm nb L" style="left: 34.72%; top: 55.93%" aria-pressed="{{mp.my}}" onClick="{{pick.my}}" onFocus="{{pick.my}}" onMouseEnter="{{pick.my}}" aria-label="Malaysia — Asia market"><span class="p" aria-hidden="true"></span><span class="nm">Malaysia</span></button>
-<button type="button" class="wm nb" style="left: 36.23%; top: 62.52%" aria-pressed="{{mp.id}}" onClick="{{pick.id}}" onFocus="{{pick.id}}" onMouseEnter="{{pick.id}}" aria-label="Indonesia — Asia market"><span class="p" aria-hidden="true"></span><span class="nm">Indonesia</span></button>
-<button type="button" class="wm nb" style="left: 40.38%; top: 47.83%" aria-pressed="{{mp.ph}}" onClick="{{pick.ph}}" onFocus="{{pick.ph}}" onMouseEnter="{{pick.ph}}" aria-label="Philippines — Asia market"><span class="p" aria-hidden="true"></span><span class="nm">Philippines</span></button>
-<button type="button" class="wm nb L" style="left: 28.43%; top: 37.89%" aria-pressed="{{mp.in}}" onClick="{{pick.in}}" onFocus="{{pick.in}}" onMouseEnter="{{pick.in}}" aria-label="India — Asia market"><span class="p" aria-hidden="true"></span><span class="nm">India</span></button>
-<button type="button" class="wm exp L" style="left: 89.2%; top: 56.7%" aria-pressed="{{mp.co}}" onClick="{{pick.co}}" onFocus="{{pick.co}}" onMouseEnter="{{pick.co}}" aria-label="Colombia — in operation"><span class="p" aria-hidden="true"></span><span class="nm">Colombia</span></button>
-<button type="button" class="wm exp L" style="left: 90.2%; top: 73.2%" aria-pressed="{{mp.pe}}" onClick="{{pick.pe}}" onFocus="{{pick.pe}}" onMouseEnter="{{pick.pe}}" aria-label="Peru — in operation"><span class="p" aria-hidden="true"></span><span class="nm">Peru</span></button>
-<button type="button" class="wm hq L" style="left: 55.2%; top: 86%" aria-pressed="{{mp.nz}}" onClick="{{pick.nz}}" onFocus="{{pick.nz}}" onMouseEnter="{{pick.nz}}" aria-label="New Zealand — home market"><span class="p" aria-hidden="true"></span><span class="nm">New Zealand</span></button>
+<button type="button" class="wm nb T" style="left: 36.18%; top: 43.27%" aria-pressed="{{mp.vn}}" onClick="{{pick.vn}}" onFocus="{{pick.vn}}" onMouseEnter="{{pick.vn}}" aria-label="Vietnam — Asia market"><span class="p f-vn" aria-hidden="true"></span><span class="nm">Vietnam</span></button>
+<button type="button" class="wm nb L" style="left: 34.49%; top: 48.43%" aria-pressed="{{mp.th}}" onClick="{{pick.th}}" onFocus="{{pick.th}}" onMouseEnter="{{pick.th}}" aria-label="Thailand — Asia market"><span class="p f-th" aria-hidden="true"></span><span class="nm">Thailand</span></button>
+<button type="button" class="wm nb L" style="left: 34.72%; top: 55.93%" aria-pressed="{{mp.my}}" onClick="{{pick.my}}" onFocus="{{pick.my}}" onMouseEnter="{{pick.my}}" aria-label="Malaysia — Asia market"><span class="p f-my" aria-hidden="true"></span><span class="nm">Malaysia</span></button>
+<button type="button" class="wm nb" style="left: 36.23%; top: 62.52%" aria-pressed="{{mp.id}}" onClick="{{pick.id}}" onFocus="{{pick.id}}" onMouseEnter="{{pick.id}}" aria-label="Indonesia — Asia market"><span class="p f-id" aria-hidden="true"></span><span class="nm">Indonesia</span></button>
+<button type="button" class="wm nb" style="left: 40.38%; top: 47.83%" aria-pressed="{{mp.ph}}" onClick="{{pick.ph}}" onFocus="{{pick.ph}}" onMouseEnter="{{pick.ph}}" aria-label="Philippines — Asia market"><span class="p f-ph" aria-hidden="true"></span><span class="nm">Philippines</span></button>
+<button type="button" class="wm nb L" style="left: 28.43%; top: 37.89%" aria-pressed="{{mp.in}}" onClick="{{pick.in}}" onFocus="{{pick.in}}" onMouseEnter="{{pick.in}}" aria-label="India — Asia market"><span class="p f-in" aria-hidden="true"></span><span class="nm">India</span></button>
+<button type="button" class="wm exp L" style="left: 89.2%; top: 56.7%" aria-pressed="{{mp.co}}" onClick="{{pick.co}}" onFocus="{{pick.co}}" onMouseEnter="{{pick.co}}" aria-label="Colombia — in operation"><span class="p f-co" aria-hidden="true"></span><span class="nm">Colombia</span></button>
+<button type="button" class="wm exp L" style="left: 90.2%; top: 73.2%" aria-pressed="{{mp.pe}}" onClick="{{pick.pe}}" onFocus="{{pick.pe}}" onMouseEnter="{{pick.pe}}" aria-label="Peru — in operation"><span class="p f-pe" aria-hidden="true"></span><span class="nm">Peru</span></button>
+<button type="button" class="wm hq L" style="left: 55.2%; top: 86%" aria-pressed="{{mp.nz}}" onClick="{{pick.nz}}" onFocus="{{pick.nz}}" onMouseEnter="{{pick.nz}}" aria-label="New Zealand — home market"><span class="p f-nz" aria-hidden="true"></span><span class="nm">New Zealand</span></button>
 </div>
 </div>
 <div class="tip" aria-live="polite"><b>{{mkInfo.name}}</b><span>{{mkInfo.text}}</span></div>
