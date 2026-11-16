@@ -217,7 +217,7 @@ img{max-width:100%;display:block}
 .why p{font-size:14px;line-height:1.6;color:var(--text-soft);margin:0}
 /* partner carousel + cta */
 .duo{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:stretch}
-@media(min-width:1024px){.duo{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}}
+@media(min-width:1024px){.duo{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}#partnerships .cta-panel{margin-top:112px}}
 .arrows{display:flex;gap:8px}
 .arr{width:40px;height:40px;border-radius:50%;border:1px solid var(--gray-line);background:#fff;color:var(--navy);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
 .arr:hover{border-color:var(--navy)}
@@ -1089,7 +1089,7 @@ body{background:var(--ivory)}
 .gc-kpis{display:flex;flex-wrap:wrap;gap:16px 40px}
 .gc-kpis b{display:block;font-family:'Plus Jakarta Sans',Inter,sans-serif;font-weight:800;font-size:clamp(24px,2.4vw,34px);letter-spacing:-.03em;color:#fff;line-height:1}
 .gc-kpis .g b{color:#E2C07E}
-.gc-kpis span{display:block;margin-top:6px;font-size:13px;color:rgba(255,255,255,.72)}
+.gc-kpis span{display:block;margin-top:6px;font-size:13px;color:#5A6B82}
 .gc-src{margin:0;font-size:13px;color:rgba(255,255,255,.7)}
 .gc-src span{color:#7D93FF;font-weight:600}
 .gc-lab{bottom:78px}
@@ -1125,19 +1125,19 @@ body{background:var(--ivory)}
 .nzn span{display:block;margin-top:6px;font-size:12.5px;color:#5B6B82}
 .nzt{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .nzt span{padding:5px 12px;border-radius:999px;background:#F5EFE2;font-size:12.5px;font-weight:600;color:#7E6029}
-.bl{margin-top:56px;padding:34px 28px 30px;border-radius:28px;background:linear-gradient(135deg,#0B1F3A 0%,#12356B 60%,#1B4A8C 100%);color:#fff;position:relative;overflow:hidden}
-.bl::before{content:"";position:absolute;right:-80px;top:-80px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(226,192,126,.28),rgba(226,192,126,0) 70%)}
-.bl h3{margin:0 0 24px;text-align:center;font-family:var(--display);font-weight:700;font-size:24px;color:#fff;position:relative}
+.bl{margin-top:56px;padding:34px 28px 30px;border-radius:28px;background:linear-gradient(135deg,#F4F8FD 0%,#EAF1FA 100%);border:1px solid #DCE6F3;color:#0B1F3A;position:relative;overflow:hidden}
+.bl::before{content:"";position:absolute;right:-80px;top:-80px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(226,192,126,.22),rgba(226,192,126,0) 70%)}
+.bl h3{margin:0 0 24px;text-align:center;font-family:var(--display);font-weight:700;font-size:24px;color:#0B1F3A;position:relative}
 .bl-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;position:relative}
 @media(min-width:1024px){.bl-row{grid-template-columns:repeat(5,minmax(0,1fr))}}
-.bl-row>div{position:relative;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:20px 16px 18px;text-align:left;font-size:15px;font-weight:700;line-height:1.3;color:#fff;backdrop-filter:blur(4px);transition:transform .3s,background .3s}
-.bl-row>div:hover{transform:translateY(-4px);background:rgba(255,255,255,.14)}
-.bl-n{position:absolute;right:14px;top:12px;font-family:'Plus Jakarta Sans',Inter,sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;color:rgba(226,192,126,.9)}
-.bl-i{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:12px;margin-bottom:14px;background:linear-gradient(135deg,#E2C07E,#B58B3C);color:#0B1F3A}
+.bl-row>div{position:relative;background:#fff;border:1px solid #E3EAF4;border-radius:20px;padding:20px 16px 18px;text-align:left;font-size:15px;font-weight:700;line-height:1.3;color:#0B1F3A;box-shadow:0 6px 18px rgba(11,31,58,.05);transition:transform .3s,box-shadow .3s}
+.bl-row>div:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(11,31,58,.1)}
+.bl-n{position:absolute;right:14px;top:12px;font-family:'Plus Jakarta Sans',Inter,sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;color:#B58B3C}
+.bl-i{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:12px;margin-bottom:14px;background:#FBF1DC;color:#8A6A2B}
 .bl-i svg{width:22px;height:22px}
-.bl-row small{display:block;margin-top:6px;font-size:12px;font-weight:500;line-height:1.4;color:rgba(255,255,255,.72)}
-.bl-flow{list-style:none;margin:26px 0 0;padding:16px 18px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 8px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);position:relative}
-.bl-flow li{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:#fff}
+.bl-row small{display:block;margin-top:6px;font-size:12px;font-weight:500;line-height:1.4;color:#5A6B82}
+.bl-flow{list-style:none;margin:26px 0 0;padding:16px 18px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 8px;border-radius:999px;background:#fff;border:1px solid #E3EAF4;position:relative}
+.bl-flow li{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:#0B1F3A}
 .bl-flow li+li::before{content:"";width:28px;height:2px;margin-right:2px;background:linear-gradient(90deg,rgba(226,192,126,.2),#E2C07E);border-radius:2px}
 .bl-flow i{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#E2C07E;color:#0B1F3A;font-style:normal;font-size:12px;font-weight:800}
 @media(max-width:767px){.bl{padding:26px 16px 22px}.bl-flow{border-radius:22px;flex-direction:column;align-items:flex-start}.bl-flow li+li::before{display:none}}
@@ -1161,7 +1161,8 @@ body{background:var(--ivory)}
 /* ===== Neyu markets map + founder certs ===== */
 .wroute.nb{stroke:#7FA2FF;filter:drop-shadow(0 0 4px rgba(110,150,255,.85))}
 .wm.T{flex-direction:column-reverse;gap:6px;transform:translate(-50%,calc(-100% + 9px))}
-.wm.nb .p{background:#5B86FF;border:2px solid #DCE6FF;animation-name:wpulsen}
+.wm.nb .p,.wm.hq .p,.wm.exp .p{width:18px;height:18px;background:#5B86FF;border:2px solid #DCE6FF;animation-name:wpulsen}
+.wm.hq[aria-pressed=true] .nm,.wm.exp[aria-pressed=true] .nm{border-color:#7FA2FF;color:#BFD0FF}
 @keyframes wpulsen{0%,100%{box-shadow:0 0 0 4px rgba(91,134,255,.25),0 0 12px rgba(91,134,255,.7)}50%{box-shadow:0 0 0 10px rgba(91,134,255,0),0 0 26px rgba(91,134,255,1)}}
 .wm.nb[aria-pressed=true] .nm{border-color:#7FA2FF;color:#BFD0FF}
 .legend .lna{width:14px;height:14px;border-radius:3px;background:#2D62F0;border:1px solid #A9C4FF}
@@ -1684,8 +1685,7 @@ body{background:var(--ivory)}
 <div class="wrap ld-wrap">
 <div class="sec-head"><div class="h2c"><p class="eyebrow">Leadership Team</p><h2 class="h2" id="lead-h">Leadership With <em>Global Perspective</em></h2><p class="sub">Business leadership with a holistic view of health.</p></div></div>
 <div class="leader">
-<div class="ld-side"><div class="ld-photo framed"><span class="spark" aria-hidden="true"></span><div class="ld-frame"><img src="./assets/459a78cc15c05a56b92a71afad590bc3.webp" alt="Emily Nguyen, Founder and CEO of NEYU Group, smiling outdoors in New Zealand" width="900" height="1125" loading="lazy"></div>
-<p class="ld-quote">“Her professional journey reflects a commitment to customer-centric innovation, operational excellence, and sustainable business growth, creating long-term value through technology, commerce, and healthier living.”</p></div>
+<div class="ld-side"><div class="ld-photo framed"><span class="spark" aria-hidden="true"></span><div class="ld-frame"><img src="./assets/459a78cc15c05a56b92a71afad590bc3.webp" alt="Emily Nguyen, Founder and CEO of NEYU Group, smiling outdoors in New Zealand" width="900" height="1125" loading="lazy"></div></div>
 <div class="ld-extra">
 <div class="chips"><span>Henley Business School</span><span>P&amp;G Singapore</span><span>Watsons Singapore</span><span>Vingroup Vietnam</span><span>Investment &amp; Securities · Lecturing experience</span><span>PREKURE New Zealand</span></div>
 <div class="ld-certs">
