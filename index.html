@@ -469,9 +469,9 @@ img{max-width:100%;display:block}
 .ld-cert-txt span{display:block;margin-top:3px;font-size:12.5px;line-height:1.4;color:#5B6B82}
 .ld-commit{margin-top:44px;text-align:center}
 .ld-commit-h{margin:0 0 22px;line-height:1.4;font-size:12px;font-weight:700;letter-spacing:.14em;color:#7E6029}
-.ld-commit .ld-commit-h{margin:0 0 24px}
-.ld-commit-row{row-gap:14px}
-.ld-commit-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.leader .bio .ld-commit .ld-commit-h{margin:0 0 24px;text-align:center}
+
+.ld-commit-row{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 10px}
 .ld-commit-row span{padding:10px 18px;border-radius:999px;background:#fff;box-shadow:0 6px 18px rgba(11,31,58,.06);font-size:14px;font-weight:600;color:#0B1F3A}
 .flagstrip{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14)}
 .fs-h{margin:0 0 12px;font-size:12px;font-weight:700;letter-spacing:.14em;color:rgba(255,255,255,.85)}
@@ -1190,6 +1190,9 @@ body{background:var(--ivory)}
 .cta-panel:before{background:linear-gradient(90deg,rgba(248,249,250,.98) 0%,rgba(248,249,250,.96) 62%,rgba(248,249,250,.55) 82%,rgba(248,249,250,.05) 100%)}
 .cta-panel .tx{max-width:400px}
 .cta-panel p{color:#3E4756}
+.cta-panel{background:linear-gradient(135deg,#FFFBF1 0%,#F8EBCB 55%,#EFD9A3 100%);border:1px solid #F0E3C2}
+.cta-panel>img,.cta-panel:before{display:none}
+.cta-panel:after{content:"";position:absolute;right:-90px;bottom:-90px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.65),rgba(255,255,255,0) 70%)}
 @media(max-width:1023px){.cta-panel:before{background:linear-gradient(90deg,rgba(248,249,250,.97) 0%,rgba(248,249,250,.93) 70%,rgba(248,249,250,.6) 100%)}}
 /* who we are: logo card left, story right, stats as a full-width strip */
 #about-h + .lead{font-size:18px;line-height:1.7;color:#2B3647}
