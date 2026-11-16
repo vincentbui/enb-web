@@ -163,7 +163,7 @@ img{max-width:100%;display:block}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .stat{padding:22px 20px}
 .stat:nth-child(odd){border-right:1px solid #D5DCE7}
-.stat:nth-child(-n+2){border-bottom:1px solid #D5DCE7}
+.stat:nth-child(-n+4){border-bottom:1px solid #D5DCE7}
 .stat b{display:block;font-family:'Playfair Display',serif;font-weight:500;font-size:40px;line-height:1;color:var(--navy)}
 .stat span{display:block;margin-top:8px;font-size:13px;color:var(--text-soft)}
 .vm{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;margin-top:48px}
@@ -537,7 +537,7 @@ body{background:var(--ivory)}
 .prod .im{background:#F3F1EC}
 .catc{border-radius:20px}
 .stats{background:#fff;border-radius:24px;box-shadow:0 10px 30px rgba(11,31,58,.06);overflow:hidden}
-.stat:nth-child(odd){border-right-color:var(--gray-line)}.stat:nth-child(-n+2){border-bottom-color:var(--gray-line)}
+.stat:nth-child(odd){border-right-color:var(--gray-line)}.stat:nth-child(-n+4){border-bottom-color:var(--gray-line)}
 .stat b{font-family:var(--display);font-weight:700;letter-spacing:-.03em}
 .why{gap:18px}
 @media(min-width:1024px){.why{gap:18px}.why>div{padding:28px;border-left:0}.why>div:first-child{padding-left:28px}}
@@ -1084,6 +1084,21 @@ body{background:var(--ivory)}
 
 /* ===== Neyu × E&B lockup card ===== */
 .collab2{background:#fff;color:#0B1F3A;border:1px solid #ECE6D8;box-shadow:0 18px 44px rgba(11,31,58,.08);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:28px 24px;min-height:340px;text-align:center}
+.nzx{width:100%;max-width:520px;border-top:1px solid #ECE6D8;padding-top:16px;display:flex;flex-direction:column;gap:12px;align-items:center}
+.nzx .tm{margin:0;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7E6029}
+.nzn{display:flex;gap:28px;justify-content:center}
+.nzn b{display:block;font-family:'Plus Jakarta Sans',Inter,sans-serif;font-weight:700;font-size:28px;line-height:1;color:#0B1F3A}
+.nzn span{display:block;margin-top:6px;font-size:12.5px;color:#5B6B82}
+.nzt{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.nzt span{padding:5px 12px;border-radius:999px;background:#F5EFE2;font-size:12.5px;font-weight:600;color:#7E6029}
+.bl{margin-top:48px}
+.bl h3{margin:0 0 18px;text-align:center;font-family:var(--display);font-weight:700;font-size:22px;color:var(--navy)}
+.bl-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:1024px){.bl-row{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.bl-row>div{background:#fff;border-radius:18px;padding:18px 16px;text-align:center;box-shadow:0 8px 22px rgba(11,31,58,.05);font-size:14px;font-weight:600;color:var(--navy);line-height:1.35}
+.bl-row>div small{display:block;margin-top:6px;font-size:12px;font-weight:500;color:var(--text-soft)}
+.bl-flow{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin-top:22px;font-size:14px;font-weight:600;color:var(--navy)}
+.bl-flow i{font-style:normal;color:#B58B3C}
 .collab2 img{display:block;width:100%;max-width:520px;height:auto}
 .cl2-cap .k{margin:0;font-family:'Plus Jakarta Sans',Inter,sans-serif;font-weight:700;font-size:12px;letter-spacing:.22em;color:#7E6029}
 .cl2-cap .v{margin:6px 0 0;font-family:'Plus Jakarta Sans',Inter,sans-serif;font-weight:600;font-size:16px;color:#0B1F3A}
@@ -1137,7 +1152,7 @@ body{background:var(--ivory)}
  .band-grid>div:nth-child(2){grid-column:1;grid-row:1/span 2}
  .band-grid>.stats{grid-column:2;grid-row:2;align-self:start}
  .band-grid .stat{padding:26px 22px}
- .band-grid .stat b{font-size:38px}
+ .band-grid .stat b{font-size:32px}
 }
 /* leadership: balanced columns */
 .ld-side{display:contents}
@@ -1442,24 +1457,30 @@ body{background:var(--ivory)}
 <div class="nz-card collab2">
 <img src="./assets/70658428a06b8cef08ba7194f306c838.webp" alt="Neyu and E&amp;B Health logos side by side, joined by a blue-to-gold ring" width="1400" height="668">
 <div class="cl2-cap"><p class="k">NEYU × E&amp;B HEALTH</p><p class="v">Mar-Tech group · Health entity</p></div>
+<div class="nzx"><p class="tm">® Registered trademark · E&amp;B Health®</p><div class="nzn"><div><b>6+</b><span>Asian countries of presence</span></div><div><b>30+</b><span>Core products</span></div></div><div class="nzt"><span>Health</span><span>Nutrition</span><span>Beauty</span><span>Wellness</span></div></div>
 </div>
 <div>
 <p class="eyebrow">Who We Are · Neyu Group</p>
-<h2 class="h2" id="about-h">A Multinational Business Ecosystem Powering <em>Technology, Commerce &amp; Global Health Distribution</em></h2>
-<p class="lead" style="margin-top: 16px">Founded in Vietnam in 2018, Neyu Group has grown into a multinational business ecosystem generating approximately US$80 million in annual revenue, supported by nearly 1,000 professionals and an extensive international presence across Vietnam, Indonesia, Thailand, Malaysia, the Philippines, India, and Latin America.</p>
-<p class="lead" style="margin-top: 12px">Neyu operates a comprehensive commercial ecosystem spanning MarTech, Digital &amp; Performance Marketing, Affiliate Marketing, Telesales, E-commerce, and Health &amp; Wellness Product Distribution. With a reported customer reach of over 45 million across five major Asian markets and a business network targeting 200 partners across seven countries, the Group combines advanced marketing technology, extensive affiliate networks, large-scale sales operations, and cross-border distribution capabilities to drive customer acquisition, sales conversion, brand development, and international market expansion.</p>
-<p class="lead" style="margin-top: 12px">E&amp;B New Zealand Limited, the dedicated health and wellness arm of Neyu Group, specializes in the international distribution of premium health, nutrition, beauty, and wellness products, with a strategic focus on bringing high-quality New Zealand products to consumers worldwide.</p>
-<p class="lead" style="margin-top: 12px">Backed by Neyu’s established commercial infrastructure, regional market expertise, and extensive business network, E&amp;B provides international health and wellness brands with a powerful gateway to high-growth Asian markets, leveraging integrated marketing, sales, customer engagement, and distribution capabilities. With an established presence across Asia, E&amp;B is strategically positioned for its next phase of expansion into Latin America.</p>
-<p class="lead" style="margin-top: 12px">Together, Neyu Group and E&amp;B New Zealand combine multinational business scale, proven commercial execution, extensive customer reach, and end-to-end distribution capabilities to create a powerful platform for global health and wellness commerce.</p>
+<h2 class="h2" id="about-h">A Multinational Business Ecosystem in <em>Technology, Commerce &amp; Health and Wellness Distribution</em></h2>
+<p class="lead" style="margin-top: 16px">Founded in Vietnam in 2018, NEYU Group has grown into a multinational business ecosystem generating over US$200 million in cumulative revenue between 2020 and 2025, supported by nearly 1,500 professionals across eight markets: Vietnam, Indonesia, Thailand, Malaysia, the Philippines, India, Peru, and Colombia.</p>
+<p class="lead" style="margin-top: 12px">Its activities span five integrated business lines: MarTech, Digital Marketing (performance and affiliate), Contact-Centre Sales, E-commerce, and Health &amp; Wellness Product Distribution. With a customer reach of over 45 million across five major Asian markets and a partner network target of 200 partners across eight markets, the Group combines advanced marketing technology, extensive affiliate networks, large-scale sales operations, and cross-border distribution capabilities to drive customer acquisition, sales conversion, brand development, and international market expansion.</p>
+<p class="lead" style="margin-top: 12px">E&amp;B New Zealand Limited, the dedicated health &amp; wellness arm of NEYU Group, is a New Zealand health &amp; wellness company and owner of the registered trademark E&amp;B Health®. Specialising in the development and distribution of premium health, nutrition, beauty, and wellness products, it connects New Zealand quality with consumers across Asia, Peru, and Colombia.</p>
+<p class="lead" style="margin-top: 12px">Backed by NEYU’s commercial infrastructure, regional market expertise, and business network, E&amp;B operates two business models — Own brands (the E&amp;B Health® product portfolio) and Partner brand distribution (market entry for international health brands) — supported by integrated marketing, sales, customer engagement, and distribution capabilities. E&amp;B is in operation across Asia, Peru, and Colombia.</p>
+<p class="lead" style="margin-top: 12px">Together, NEYU Group and E&amp;B New Zealand combine multinational business scale, proven commercial execution, extensive customer reach, and end-to-end distribution capabilities — a scalable platform for health and wellness commerce across Asia, Peru, and Colombia.</p>
 <a class="btn btn-navy" href="#leadership" style="margin-top: 24px; height: 48px; padding: 0 22px; font-size: 14px">Meet Our Leadership <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
 </div>
-<div class="stats" role="list" aria-label="Neyu Group at a glance">
+<div class="stats" role="list" aria-label="NEYU Group at a glance">
 <div class="stat" role="listitem"><b>2018</b><span>Founded in Vietnam</span></div>
-<div class="stat" role="listitem"><b>7</b><span>Asia-Pacific markets</span></div>
-<div class="stat" role="listitem"><b>200+</b><span>Partners</span></div>
-<div class="stat" role="listitem"><b>~1,500</b><span>Team members</span></div>
+<div class="stat" role="listitem"><b>8</b><span>Markets: six Asian countries, Peru &amp; Colombia</span></div>
+<div class="stat" role="listitem"><b>200</b><span>Partner network target across eight markets</span></div>
+<div class="stat" role="listitem"><b>~1,500</b><span>Professionals</span></div>
+<div class="stat" role="listitem"><b>US$200M+</b><span>Cumulative revenue, 2020–2025</span></div>
+<div class="stat" role="listitem"><b>45M+</b><span>Customer reach across five major Asian markets</span></div>
 </div>
 </div>
+<div class="bl"><h3>Five integrated business lines</h3>
+<div class="bl-row" role="list"><div role="listitem">MarTech</div><div role="listitem">Digital Marketing<small>Performance marketing · Affiliate marketing</small></div><div role="listitem">Contact-Centre Sales</div><div role="listitem">E-commerce</div><div role="listitem">Health &amp; Wellness Product Distribution</div></div>
+<p class="bl-flow"><span>Customer acquisition</span><i>→</i><span>Sales conversion</span><i>→</i><span>Brand development</span><i>→</i><span>International market expansion</span></p></div>
 <div class="vmv">
 <div><p class="eyebrow" style="margin-bottom: 8px">Our Vision</p><h3>A trusted international partner</h3><p>Connecting health, nutrition and beauty brands with markets and consumers worldwide.</p></div>
 <div><p class="eyebrow" style="margin-bottom: 8px">Our Mission</p><h3>The right brands, the right markets</h3><p>Creating sustainable distribution and making wellness more accessible.</p></div>
