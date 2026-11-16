@@ -449,7 +449,9 @@ img{max-width:100%;display:block}
 .pf-range{margin:28px 0 12px;font-size:12px;font-weight:700;letter-spacing:.14em;color:#E2C07E}
 .pf-ing{display:flex;flex-wrap:wrap;gap:8px}
 .pf-ing span{padding:6px 14px;border-radius:999px;background:rgba(247,227,176,.16);border:1px solid rgba(226,192,126,.55);font-size:13px;font-weight:600;color:#F3DDA6}
-.pf-det{max-width:880px;margin:14px auto 0;text-align:left;color:#fff;background:rgba(255,255,255,.05);border:1px solid rgba(226,192,126,.35);border-radius:20px;padding:18px;box-shadow:0 18px 44px rgba(0,8,25,.35);display:grid;grid-template-columns:minmax(0,1fr);gap:14px;position:relative;z-index:2}
+.pf-det{max-width:880px;margin:14px auto 0;text-align:left;color:#fff;background:rgba(255,255,255,.05);border:1px solid rgba(226,192,126,.35);border-radius:20px;padding:18px;box-shadow:0 18px 44px rgba(0,8,25,.35);display:grid;grid-template-columns:minmax(0,1fr);position:relative;z-index:2}
+.pf-det-l{grid-area:1/1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-content:start;visibility:hidden;opacity:0;transition:opacity .35s ease,visibility 0s linear .35s}
+.pf-det-l.on{visibility:visible;opacity:1;transition:opacity .35s ease,visibility 0s}
 .pf-det-tag{margin:0;display:flex;flex-direction:column;gap:6px;align-items:flex-start;padding-bottom:14px;position:relative}
 .pf-det-tag::after{content:"";position:absolute;left:0;bottom:0;width:48px;height:2px;border-radius:2px;background:rgba(226,192,126,.6)}
 .pf-det-tag b{font-family:'Playfair Display',serif;font-size:22px;font-weight:600;line-height:1.2;color:#fff}
@@ -460,7 +462,8 @@ img{max-width:100%;display:block}
 .pf-det-d{margin:10px 0 0;font-size:14.5px;line-height:1.65;color:rgba(255,255,255,.78)}
 .pf-det-c{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-start;margin-top:14px}
 .pf-det-c>span{padding:5px 12px;border-radius:999px;background:rgba(127,162,255,.16);border:1px solid rgba(127,162,255,.5);font-size:12.5px;font-weight:600;color:#CFDDFF}
-@media(min-width:1024px){.pf-det{grid-template-columns:34% minmax(0,1fr);gap:0;padding:24px 28px}
+@media(min-width:1024px){.pf-det{padding:24px 28px}
+.pf-det-l{grid-template-columns:34% minmax(0,1fr);gap:0;align-content:stretch}
 .pf-det-tag{padding:0 28px 0 0;border-right:1px solid rgba(226,192,126,.35);justify-content:center}
 .pf-det-tag::after{display:none}
 .pf-det-tag b{font-size:28px}
@@ -899,6 +902,13 @@ body{background:var(--ivory)}
 .pfc-cap small{display:block;font-size:12px;color:#5B6472;letter-spacing:.06em}
 .pfc-num{margin-left:auto;font-family:'Plus Jakarta Sans',Inter,sans-serif;font-weight:600;font-size:13px;color:#7E6029}
 @media(max-width:1023px){.pfc-card.far{opacity:0!important;pointer-events:none}.pfc-cap{padding:12px 14px}.pfc-cap b{font-size:15px}}
+.pfc-nav{position:absolute;z-index:30;top:calc(6px + var(--pw) * .375 - 22px);width:44px;height:44px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(11,31,58,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;opacity:.75;transition:opacity .25s,border-color .25s}
+.pfc-nav:hover,.pfc-nav:focus-visible{opacity:1;border-color:#E2C07E}
+.pfc-nav svg{width:16px;height:16px}
+.pfc-prev{left:calc(50% - var(--pw) / 2 + 14px)}
+.pfc-next{right:calc(50% - var(--pw) / 2 + 14px)}
+.pfc-pp{display:none!important}
+@media(max-width:767px){.pfc-nav{width:38px;height:38px;top:calc(6px + var(--pw) * .375 - 19px)}.pfc-prev{left:calc(50% - var(--pw) / 2 + 8px)}.pfc-next{right:calc(50% - var(--pw) / 2 + 8px)}}
 .pfc-ctrl{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:22px}
 .pf-dark .arr{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.25);color:#fff;width:44px;height:44px}
 .pf-dark .arr:hover{border-color:#E2C07E;color:#E2C07E}
@@ -1377,7 +1387,7 @@ body{background:var(--ivory)}
 .hz-meta b{margin-bottom:0}
 .stat span{line-height:1.35}
 .stat{text-align:center}
-@media(max-width:767px){.pfc-ctrl{flex-wrap:wrap;row-gap:10px}.pfc-ctrl .dots{order:5;flex:0 0 100%;flex-wrap:wrap}}
+@media(max-width:767px){.pfc-ctrl{flex-wrap:nowrap}.pfc-ctrl .dots{order:0;flex:0 0 auto;flex-wrap:nowrap}}
 @media(max-width:899px){.tip{position:static;max-width:none;margin-top:10px}}
 @media(max-width:767px){
  .ld .role,.ld .bio p.role,.ld .bio p.ld-tag,.ld-tag{text-align:left;-webkit-hyphens:manual;hyphens:manual}
@@ -1782,20 +1792,22 @@ body{background:var(--ivory)}
 <div class="pfc" role="region" aria-roledescription="carousel" aria-label="E&amp;B Health product portfolio" onMouseEnter="{{pfHoverOn}}" onMouseLeave="{{pfHoverOff}}" onTouchStart="{{pfTouchStart}}" onTouchEnd="{{pfTouchEnd}}">
 <div class="pfc-stage">
 <sc-for list="{{pfCards}}" as="c" hint-placeholder-count="5"><button type="button" class="{{c.cls}}" style="{{c.style}}" onClick="{{c.go}}" aria-label="{{c.label}}" aria-current="{{c.cur}}" tabindex="{{c.tab}}"><span class="pfc-img"><img src="{{c.src}}" alt="{{c.alt}}" width="960" height="720" loading="lazy"></span><span class="pfc-cap"><img src="./assets/671d17b9a09b17bcb6d6dbbfdfa79357.png" alt="" aria-hidden="true"><span><b>{{c.name}}</b><small><sc-if value="{{c.hasFlag}}" hint-placeholder-val="{{ false }}"><img class="pfc-fl" src="{{c.flag}}" alt="{{c.geo}}" width="20" height="14"></sc-if>{{c.sub}}</small></span><span class="pfc-num">{{c.num}}</span></span></button></sc-for>
+<button type="button" class="pfc-nav pfc-prev" aria-label="Previous product" onClick="{{pfPrev}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg></button>
+<button type="button" class="pfc-nav pfc-next" aria-label="Next product" onClick="{{pfNext}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button>
 </div>
 <div class="pf-det" aria-live="polite">
-<p class="pf-det-tag"><b>{{pfDet.name}}</b><span>{{pfDet.market}} · {{pfDet.tag}}</span></p>
+<sc-for list="{{pfDetAll}}" as="d" hint-placeholder-count="6"><div class="{{d.cls}}" aria-hidden="{{d.hid}}">
+<p class="pf-det-tag"><b>{{d.name}}</b><span>{{d.market}} · {{d.tag}}</span></p>
 <div class="pf-det-body">
-<p class="pf-det-s">{{pfDet.short}}</p>
-<sc-if value="{{pfDet.hasDetail}}" hint-placeholder-val="{{ true }}"><p class="pf-det-d">{{pfDet.detail}}</p></sc-if>
-<sc-if value="{{pfDet.hasChips}}" hint-placeholder-val="{{ true }}"><div class="pf-det-c"><sc-for list="{{pfDet.chips}}" as="c" hint-placeholder-count="3"><span>{{c.t}}</span></sc-for></div></sc-if>
+<p class="pf-det-s">{{d.short}}</p>
+<sc-if value="{{d.hasDetail}}" hint-placeholder-val="{{ true }}"><p class="pf-det-d">{{d.detail}}</p></sc-if>
+<sc-if value="{{d.hasChips}}" hint-placeholder-val="{{ true }}"><div class="pf-det-c"><sc-for list="{{d.chips}}" as="c" hint-placeholder-count="3"><span>{{c.t}}</span></sc-for></div></sc-if>
 </div>
+</div></sc-for>
 </div>
 <div class="pfc-ctrl">
-<button type="button" class="arr" aria-label="Previous product" onClick="{{pfPrev}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg></button>
 <div class="dots" style="margin-top: 0"><sc-for list="{{pfDots}}" as="d" hint-placeholder-count="5"><button type="button" class="{{d.cls}}" aria-label="{{d.label}}" aria-pressed="{{d.pressed}}" onClick="{{d.go}}"><span></span></button></sc-for></div>
-<button type="button" class="arr" aria-label="Next product" onClick="{{pfNext}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button>
-<button type="button" class="arr" aria-label="{{pfPPLabel}}" onClick="{{pfToggle}}"><sc-if value="{{pfPaused}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="width: 14px; height: 14px"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg></sc-if><sc-if value="{{pfPlaying}}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="width: 14px; height: 14px"><rect x="14" y="4" width="4" height="16" rx="1"></rect><rect x="6" y="4" width="4" height="16" rx="1"></rect></svg></sc-if></button>
+<button type="button" class="arr pfc-pp" aria-label="{{pfPPLabel}}" onClick="{{pfToggle}}"><sc-if value="{{pfPaused}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="width: 14px; height: 14px"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg></sc-if><sc-if value="{{pfPlaying}}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="width: 14px; height: 14px"><rect x="14" y="4" width="4" height="16" rx="1"></rect><rect x="6" y="4" width="4" height="16" rx="1"></rect></svg></sc-if></button>
 </div>
 <p class="sr-only" aria-live="polite">{{pfLive}}</p>
 </div>
@@ -2131,7 +2143,7 @@ class Component extends DCLogic {
       pfHoverOff: function () { if (self.state.pfHover) self.setState({ pfHover: false }); },
       pfTouchStart: function (e) { self.pfX = e.touches && e.touches[0] ? e.touches[0].clientX : null; },
       pfTouchEnd: function (e) { if (self.pfX == null || !e.changedTouches || !e.changedTouches[0]) return; var dx = e.changedTouches[0].clientX - self.pfX; self.pfX = null; if (Math.abs(dx) > 40) self.setState({ pf: (self.state.pf + (dx < 0 ? 1 : PFN - 1)) % PFN }); },
-      pfDet: { name: PF_ITEMS[s.pf].name, market: PF_ITEMS[s.pf].sub, tag: PF_ITEMS[s.pf].tag, short: PF_ITEMS[s.pf].short, detail: PF_ITEMS[s.pf].detail, hasDetail: !!PF_ITEMS[s.pf].detail, hasChips: PF_ITEMS[s.pf].chips.length > 0, chips: PF_ITEMS[s.pf].chips.map(function (t) { return { t: t }; }) },
+      pfDetAll: PF_ITEMS.map(function (p, i) { return { cls: s.pf === i ? 'pf-det-l on' : 'pf-det-l', hid: s.pf === i ? 'false' : 'true', name: p.name, market: p.sub, tag: p.tag, short: p.short, detail: p.detail, hasDetail: !!p.detail, hasChips: p.chips.length > 0, chips: p.chips.map(function (t) { return { t: t }; }) }; }),
       pfLive: 'Showing ' + PF_ITEMS[s.pf].name + ', ' + (s.pf + 1) + ' of ' + PFN,
       closeAnn: function () { self.setState({ annOpen: false }); },
       pt0: s.pt === 0, pt1: s.pt === 1, pt2: s.pt === 2, pt3: s.pt === 3,
