@@ -144,7 +144,8 @@ img{max-width:100%;display:block}
 @media(min-width:768px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(min-width:1024px){.tiles{gap:18px}}
 .pills{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:24px}
-.pills span{padding:9px 16px;border-radius:999px;border:1px solid rgba(11,31,58,.16);background:#fff;font-size:13.5px;font-weight:600;color:var(--navy);line-height:1.3}
+.pills span{display:inline-flex;align-items:center;gap:9px;padding:10px 18px 10px 10px;border-radius:999px;border:1px solid rgba(184,137,60,.55);background:linear-gradient(135deg,#FFFBF1 0%,#F6E6BE 100%);box-shadow:0 6px 16px rgba(184,137,60,.18);font-size:14px;font-weight:700;color:var(--navy);line-height:1.3}
+.pills span::before{content:"";flex:none;width:22px;height:22px;border-radius:50%;background:#B8893C url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/12px no-repeat}
 .tile{border-radius:14px;padding:26px 20px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;border:1px solid transparent;transition:transform .3s var(--ease),box-shadow .3s}
 .tile:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(11,31,58,.08)}
 .tile svg{width:34px;height:34px}
@@ -164,7 +165,7 @@ img{max-width:100%;display:block}
 .stat{padding:22px 20px}
 .stat:nth-child(odd){border-right:1px solid #D5DCE7}
 .stat:nth-child(-n+4){border-bottom:1px solid #D5DCE7}
-.stat b{display:block;font-family:'Playfair Display',serif;font-weight:500;font-size:40px;line-height:1;color:var(--navy)}
+.stat b{display:block;font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(22px,6vw,40px);line-height:1;color:var(--navy)}
 .stat span{display:block;margin-top:8px;font-size:13px;color:var(--text-soft)}
 .vm{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;margin-top:48px}
 @media(min-width:768px){.vm{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -217,11 +218,14 @@ img{max-width:100%;display:block}
 .why p{font-size:14px;line-height:1.6;color:var(--text-soft);margin:0}
 /* partner carousel + cta */
 .duo{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:stretch}
-@media(min-width:1024px){.duo{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}}
+@media(min-width:1024px){.duo{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}#partnerships .cta-panel{margin-top:112px}}
 .arrows{display:flex;gap:8px}
 .arr{width:40px;height:40px;border-radius:50%;border:1px solid var(--gray-line);background:#fff;color:var(--navy);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
 .arr:hover{border-color:var(--navy)}
 .arr svg{width:16px;height:16px}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
+@media(max-width:640px){.pgrid{grid-template-columns:1fr}}
+.pgrid .pcard{margin-top:0;min-height:0;animation:none}
 .pcard{margin-top:28px;background:#fff;border:1px solid var(--gray-line);border-radius:16px;padding:32px;min-height:236px;display:flex;flex-direction:column;gap:14px;animation:fadeIn .5s var(--ease) both}
 .pcard .top{display:flex;align-items:center;gap:14px}
 .pcard .ic{width:48px;height:48px;border-radius:50%;background:var(--navy);color:var(--gold);display:flex;align-items:center;justify-content:center;flex:none}
@@ -443,6 +447,58 @@ img{max-width:100%;display:block}
 .tip{position:absolute;left:16px;bottom:16px;z-index:5;right:16px;max-width:360px;background:rgba(11,31,58,.95);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:14px 18px}
 .tip b{display:block;font-family:'Playfair Display',serif;font-weight:500;font-size:19px;margin-bottom:4px;color:#fff}
 .tip span{font-size:14px;color:rgba(255,255,255,.75);line-height:1.5}
+.pf-range{margin:28px 0 12px;font-size:12px;font-weight:700;letter-spacing:.14em;color:#E2C07E}
+.pf-ing{display:flex;flex-wrap:wrap;gap:8px}
+.pf-ing span{padding:6px 14px;border-radius:999px;background:rgba(247,227,176,.16);border:1px solid rgba(226,192,126,.55);font-size:13px;font-weight:600;color:#F3DDA6}
+.pf-det{max-width:880px;margin:14px auto 0;text-align:left;color:#fff;background:rgba(255,255,255,.05);border:1px solid rgba(226,192,126,.35);border-radius:20px;padding:18px;box-shadow:0 18px 44px rgba(0,8,25,.35);display:grid;grid-template-columns:minmax(0,1fr);position:relative;z-index:2}
+.pf-det-l{grid-area:1/1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-content:start;visibility:hidden;opacity:0;transition:opacity .35s ease,visibility 0s linear .35s}
+.pf-det-l.on{visibility:visible;opacity:1;transition:opacity .35s ease,visibility 0s}
+.pf-det-tag{margin:0;display:flex;flex-direction:column;gap:6px;align-items:flex-start;padding-bottom:14px;position:relative}
+.pf-det-tag::after{content:"";position:absolute;left:0;bottom:0;width:48px;height:2px;border-radius:2px;background:rgba(226,192,126,.6)}
+.pf-det-tag b{font-family:'Playfair Display',serif;font-size:22px;font-weight:600;line-height:1.2;color:#fff}
+.pf-det-tag b span{font:inherit;color:inherit;letter-spacing:inherit;text-transform:none}
+.pf-det-tag>span{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#E2C07E}
+.pf-det-body{min-width:0}
+.pf-det-s{margin:0;font-size:16px;font-weight:600;color:#fff}
+.pf-det-d{margin:10px 0 0;font-size:14.5px;line-height:1.65;color:rgba(255,255,255,.78)}
+.pf-det-c{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-start;margin-top:14px}
+.pf-det-c>span{padding:5px 12px;border-radius:999px;background:rgba(127,162,255,.16);border:1px solid rgba(127,162,255,.5);font-size:12.5px;font-weight:600;color:#CFDDFF}
+@media(min-width:1024px){.pf-det{padding:24px 28px}
+.pf-det-l{grid-template-columns:34% minmax(0,1fr);gap:0;align-content:stretch}
+.pf-det-tag{padding:0 28px 0 0;border-right:1px solid rgba(226,192,126,.35);justify-content:center}
+.pf-det-tag::after{display:none}
+.pf-det-tag b{font-size:28px}
+.pf-det-body{padding-left:28px}}
+.ld-quote{margin:16px 0 0;padding:14px 16px;border-left:3px solid #C9A86A;background:rgba(255,255,255,.7);border-radius:0 12px 12px 0;font-family:'Playfair Display',serif;font-style:italic;font-size:14.5px;line-height:1.6;color:#0B1F3A}
+.ld-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+.ld-kpis>div{background:#fff;border-radius:14px;padding:14px 12px;text-align:center;box-shadow:0 8px 22px rgba(11,31,58,.06)}
+.ld-kpis b{display:block;font-family:'Plus Jakarta Sans',Inter,sans-serif;font-weight:700;font-size:22px;line-height:1.1;color:#0B1F3A}
+.ld-kpis span{display:block;margin-top:6px;font-size:12px;line-height:1.35;color:#5B6B82}
+.ld-kpis>div{position:relative;display:flex;flex-direction:column;align-items:center;overflow:hidden;border:1px solid #F0E6CF;background:linear-gradient(180deg,#fff 0%,#FFFBF2 100%)}
+.ld-kpis>div::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#E2C07E,#B58B3C)}
+.ld-kpis b{font-size:26px;background:linear-gradient(135deg,#0B1F3A 30%,#8A6A2B);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+@media(max-width:560px){.ld-kpis{grid-template-columns:1fr}}
+.ld-cert-txt{display:grid;gap:10px;margin-top:12px}
+.ld-cert-txt>div{background:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 6px 18px rgba(11,31,58,.05)}
+.ld-cert-txt b{display:block;font-size:14px;color:#0B1F3A}
+.ld-cert-txt span{display:block;margin-top:3px;font-size:12.5px;line-height:1.4;color:#5B6B82}
+.ld-commit{margin-top:28px;text-align:center}
+.ld-commit-h{margin:0 0 22px;line-height:1.4;font-size:12px;font-weight:700;letter-spacing:.14em;color:#7E6029}
+@media(max-width:1023px){.ld-wrap{padding-bottom:clamp(90px,22vw,150px)}}
+.ld .ld-commit{margin-top:34px;padding:22px 22px 22px;border-radius:22px;background:linear-gradient(135deg,#12356B 0%,#0B1F3A 100%);border:1px solid rgba(226,192,126,.45);box-shadow:0 18px 40px rgba(11,31,58,.28);text-align:left}
+.ld .ld-commit .ld-commit-h{margin:0 0 16px;text-align:left;padding:0;background:none;border:0;box-shadow:none;text-shadow:none;display:flex;flex-direction:column;gap:8px}
+.ld .ld-commit .ld-commit-h::before{display:none}
+.ld .ld-commit .ld-commit-h b{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#E2C07E;line-height:1.5}
+.ld .ld-commit .ld-commit-h i{font-family:Inter,sans-serif;font-style:italic;font-weight:400;font-size:15px;line-height:1.5;letter-spacing:0;text-transform:none;color:#fff}
+.ld-commit-row{display:flex;flex-direction:column;gap:10px}
+.ld-commit-row span{display:flex;align-items:center;gap:12px;padding:13px 16px;border-radius:12px;background:rgba(127,162,255,.18);border:1px solid rgba(127,162,255,.35);box-shadow:none;font-size:15px;font-weight:600;color:#fff}
+.ld-commit-row span::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:#E2C07E}
+.flagstrip{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14)}
+.fs-h{margin:0 0 12px;font-size:12px;font-weight:700;letter-spacing:.14em;color:rgba(255,255,255,.85)}
+.fs-row{display:flex;flex-wrap:wrap;gap:10px 18px}
+.fs-row span{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.85)}
+.fs-row img{display:block;border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+.mkc .tot b{color:#E2C07E}
 .legend{display:flex;flex-wrap:wrap;gap:20px;margin-top:18px;font-size:13px;color:rgba(255,255,255,.78)}
 .legend span{display:inline-flex;align-items:center;gap:10px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:50%}
@@ -833,7 +889,7 @@ body{background:var(--ivory)}
 .pf-dark .catc b{color:#fff}.pf-dark .catc span{color:rgba(255,255,255,.7)}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .pfc{position:relative;margin-top:44px}
-.pfc-stage{--pw:clamp(260px,40vw,560px);position:relative;height:calc(var(--pw) * .75 + 96px);perspective:1800px}
+.pfc-stage{--pw:clamp(260px,40vw,560px);position:relative;height:calc(var(--pw) * .75 + 80px);perspective:1800px}
 @media(max-width:1023px){.pfc-stage{--pw:76vw}}
 .pfc-stage::before{content:"";position:absolute;left:50%;top:52%;width:min(80vw,900px);height:70%;transform:translate(-50%,-50%);background:radial-gradient(ellipse,rgba(226,192,126,.32),rgba(226,192,126,0) 70%);filter:blur(24px);animation:hzpulse 4.6s ease-in-out infinite;pointer-events:none}
 .pfc-card{position:absolute;left:50%;top:6px;width:var(--pw);margin-left:calc(var(--pw) / -2);padding:0;border:0;background:#fff;border-radius:24px;overflow:hidden;cursor:pointer;text-align:left;font:inherit;box-shadow:0 18px 40px rgba(0,8,25,.35);filter:brightness(.72) saturate(.85);transition:transform .75s cubic-bezier(.16,1,.3,1),opacity .6s,box-shadow .6s,filter .6s}
@@ -847,7 +903,14 @@ body{background:var(--ivory)}
 .pfc-cap small{display:block;font-size:12px;color:#5B6472;letter-spacing:.06em}
 .pfc-num{margin-left:auto;font-family:'Plus Jakarta Sans',Inter,sans-serif;font-weight:600;font-size:13px;color:#7E6029}
 @media(max-width:1023px){.pfc-card.far{opacity:0!important;pointer-events:none}.pfc-cap{padding:12px 14px}.pfc-cap b{font-size:15px}}
-.pfc-ctrl{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:26px}
+.pfc-nav{position:absolute;z-index:30;top:calc(6px + var(--pw) * .375 - 22px);width:44px;height:44px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(11,31,58,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;opacity:.75;transition:opacity .25s,border-color .25s}
+.pfc-nav:hover,.pfc-nav:focus-visible{opacity:1;border-color:#E2C07E}
+.pfc-nav svg{width:16px;height:16px}
+.pfc-prev{left:calc(50% - var(--pw) / 2 + 14px)}
+.pfc-next{right:calc(50% - var(--pw) / 2 + 14px)}
+.pfc-pp{display:none!important}
+@media(max-width:767px){.pfc-nav{width:38px;height:38px;top:calc(6px + var(--pw) * .375 - 19px)}.pfc-prev{left:calc(50% - var(--pw) / 2 + 8px)}.pfc-next{right:calc(50% - var(--pw) / 2 + 8px)}}
+.pfc-ctrl{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:22px}
 .pf-dark .arr{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.25);color:#fff;width:44px;height:44px}
 .pf-dark .arr:hover{border-color:#E2C07E;color:#E2C07E}
 .pf-dark .dotb span{background:rgba(255,255,255,.3)}
@@ -1055,7 +1118,7 @@ body{background:var(--ivory)}
 .gc-kpis{display:flex;flex-wrap:wrap;gap:16px 40px}
 .gc-kpis b{display:block;font-family:'Plus Jakarta Sans',Inter,sans-serif;font-weight:800;font-size:clamp(24px,2.4vw,34px);letter-spacing:-.03em;color:#fff;line-height:1}
 .gc-kpis .g b{color:#E2C07E}
-.gc-kpis span{display:block;margin-top:6px;font-size:13px;color:rgba(255,255,255,.72)}
+.gc-kpis span{display:block;margin-top:6px;font-size:13px;color:#5A6B82}
 .gc-src{margin:0;font-size:13px;color:rgba(255,255,255,.7)}
 .gc-src span{color:#7D93FF;font-weight:600}
 .gc-lab{bottom:78px}
@@ -1091,15 +1154,27 @@ body{background:var(--ivory)}
 .nzn span{display:block;margin-top:6px;font-size:12.5px;color:#5B6B82}
 .nzt{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .nzt span{padding:5px 12px;border-radius:999px;background:#F5EFE2;font-size:12.5px;font-weight:600;color:#7E6029}
-.bl{margin-top:48px}
-.bl h3{margin:0 0 18px;text-align:center;font-family:var(--display);font-weight:700;font-size:22px;color:var(--navy)}
-.bl-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.bl{margin-top:56px;padding:34px 28px 30px;border-radius:28px;background:linear-gradient(135deg,#F4F8FD 0%,#EAF1FA 100%);border:1px solid #DCE6F3;color:#0B1F3A;position:relative;overflow:hidden}
+.bl::before{content:"";position:absolute;right:-80px;top:-80px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(226,192,126,.22),rgba(226,192,126,0) 70%)}
+.bl h3{margin:0 0 24px;text-align:center;font-family:var(--display);font-weight:700;font-size:24px;color:#0B1F3A;position:relative}
+.bl-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;position:relative}
 @media(min-width:1024px){.bl-row{grid-template-columns:repeat(5,minmax(0,1fr))}}
-.bl-row>div{background:#fff;border-radius:18px;padding:18px 16px;text-align:center;box-shadow:0 8px 22px rgba(11,31,58,.05);font-size:14px;font-weight:600;color:var(--navy);line-height:1.35}
-.bl-row>div small{display:block;margin-top:6px;font-size:12px;font-weight:500;color:var(--text-soft)}
-.bl-flow{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin-top:22px;font-size:14px;font-weight:600;color:var(--navy)}
-.bl-flow i{font-style:normal;color:#B58B3C}
+.bl-row>div{position:relative;background:#fff;border:1px solid #E3EAF4;border-radius:20px;padding:20px 16px 18px;text-align:left;font-size:15px;font-weight:700;line-height:1.3;color:#0B1F3A;box-shadow:0 6px 18px rgba(11,31,58,.05);transition:transform .3s,box-shadow .3s}
+.bl-row>div:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(11,31,58,.1)}
+.bl-n{position:absolute;right:14px;top:12px;font-family:'Plus Jakarta Sans',Inter,sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;color:#B58B3C}
+.bl-i{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:12px;margin-bottom:14px;background:#FBF1DC;color:#8A6A2B}
+.bl-i svg{width:22px;height:22px}
+.bl-row small{display:block;margin-top:6px;font-size:12px;font-weight:500;line-height:1.4;color:#5A6B82}
+.bl-flow{list-style:none;margin:26px 0 0;padding:16px 18px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 8px;border-radius:999px;background:#fff;border:1px solid #E3EAF4;position:relative}
+.bl-flow li{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:#0B1F3A}
+.bl-flow li+li::before{content:"";width:28px;height:2px;margin-right:2px;background:linear-gradient(90deg,rgba(226,192,126,.2),#E2C07E);border-radius:2px}
+.bl-flow i{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#E2C07E;color:#0B1F3A;font-style:normal;font-size:12px;font-weight:800}
+@media(max-width:767px){.bl{padding:26px 16px 22px}.bl-flow{border-radius:22px;flex-direction:column;align-items:flex-start}.bl-flow li+li::before{display:none}}
+.cl2-img{position:relative;width:100%;max-width:520px}
 .collab2 img{display:block;width:100%;max-width:520px;height:auto}
+.rg{position:absolute;font-style:normal;font-family:Arial,sans-serif;font-weight:700;font-size:13px;line-height:1;color:#0B1F3A}
+.rg.r1{left:calc(39.7% - 4px);top:calc(29.4% - 7px)}
+.rg.r2{left:calc(80.5% - 4px);top:calc(26.9% - 7px);color:#7E6029}
 .cl2-cap .k{margin:0;font-family:'Plus Jakarta Sans',Inter,sans-serif;font-weight:700;font-size:12px;letter-spacing:.22em;color:#7E6029}
 .cl2-cap .v{margin:6px 0 0;font-family:'Plus Jakarta Sans',Inter,sans-serif;font-weight:600;font-size:16px;color:#0B1F3A}
 
@@ -1115,7 +1190,25 @@ body{background:var(--ivory)}
 /* ===== Neyu markets map + founder certs ===== */
 .wroute.nb{stroke:#7FA2FF;filter:drop-shadow(0 0 4px rgba(110,150,255,.85))}
 .wm.T{flex-direction:column-reverse;gap:6px;transform:translate(-50%,calc(-100% + 9px))}
-.wm.nb .p{background:#5B86FF;border:2px solid #DCE6FF;animation-name:wpulsen}
+
+.wm.wm .p[class*=" f-"]{width:26px;height:26px;border-radius:50%;border:2px solid #fff;background-color:#fff;background-size:cover;background-position:center;box-shadow:0 0 0 3px rgba(255,255,255,.18),0 4px 12px rgba(0,0,0,.35);animation:none}
+.wm.wm:hover .p[class*=" f-"],.wm.wm[aria-pressed=true] .p[class*=" f-"]{box-shadow:0 0 0 4px rgba(255,255,255,.3),0 6px 16px rgba(0,0,0,.4)}
+.wm{transform:translate(-13px,-50%)}.wm.L{transform:translate(calc(-100% + 13px),-50%)}.wm.T{transform:translate(-50%,calc(-100% + 13px))}
+.wm.wm .p.f-vn{background-image:url(./assets/flags/vn.svg)}
+.wm.wm .p.f-th{background-image:url(./assets/flags/th.svg)}
+.wm.wm .p.f-my{background-image:url(./assets/flags/my.svg)}
+.wm.wm .p.f-id{background-image:url(./assets/flags/id.svg)}
+.wm.wm .p.f-ph{background-image:url(./assets/flags/ph.svg)}
+.wm.wm .p.f-in{background-image:url(./assets/flags/in.svg)}
+.wm.wm .p.f-co{background-image:url(./assets/flags/co.svg)}
+.wm.wm .p.f-pe{background-image:url(./assets/flags/pe.svg)}
+.wm.wm .p.f-nz{background-image:url(./assets/flags/nz.svg)}
+
+.fs-row{gap:8px 8px;align-items:center}
+.fs-row span{padding:5px 14px 5px 5px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.22);font-size:12px;letter-spacing:.06em;gap:8px;color:#fff}
+.fs-row img{width:28px;height:28px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px rgba(255,255,255,.9)}
+.wm.nb .p,.wm.hq .p,.wm.exp .p{width:18px;height:18px;background:#5B86FF;border:2px solid #DCE6FF;animation-name:wpulsen}
+.wm.hq[aria-pressed=true] .nm,.wm.exp[aria-pressed=true] .nm{border-color:#7FA2FF;color:#BFD0FF}
 @keyframes wpulsen{0%,100%{box-shadow:0 0 0 4px rgba(91,134,255,.25),0 0 12px rgba(91,134,255,.7)}50%{box-shadow:0 0 0 10px rgba(91,134,255,0),0 0 26px rgba(91,134,255,1)}}
 .wm.nb[aria-pressed=true] .nm{border-color:#7FA2FF;color:#BFD0FF}
 .legend .lna{width:14px;height:14px;border-radius:3px;background:#2D62F0;border:1px solid #A9C4FF}
@@ -1141,6 +1234,10 @@ body{background:var(--ivory)}
 .cta-panel:before{background:linear-gradient(90deg,rgba(248,249,250,.98) 0%,rgba(248,249,250,.96) 62%,rgba(248,249,250,.55) 82%,rgba(248,249,250,.05) 100%)}
 .cta-panel .tx{max-width:400px}
 .cta-panel p{color:#3E4756}
+.cta-panel{background:linear-gradient(135deg,#FFFBF1 0%,#F8EBCB 55%,#EFD9A3 100%);border:1px solid #F0E3C2}
+.cta-panel>img,.cta-panel:before{display:none}
+.cta-panel:after{content:"";position:absolute;right:-110px;top:50%;width:520px;height:520px;transform:translateY(-50%);border-radius:50%;background:repeating-radial-gradient(circle at center,rgba(181,139,60,.28) 0 1.5px,rgba(181,139,60,0) 1.5px 34px),radial-gradient(circle,rgba(255,255,255,.75) 0 22%,rgba(255,255,255,0) 62%);-webkit-mask-image:radial-gradient(circle,#000 20%,rgba(0,0,0,0) 72%);mask-image:radial-gradient(circle,#000 20%,rgba(0,0,0,0) 72%)}
+@media(max-width:1023px){.cta-panel:after{right:-200px}}
 @media(max-width:1023px){.cta-panel:before{background:linear-gradient(90deg,rgba(248,249,250,.97) 0%,rgba(248,249,250,.93) 70%,rgba(248,249,250,.6) 100%)}}
 /* who we are: logo card left, story right, stats as a full-width strip */
 #about-h + .lead{font-size:18px;line-height:1.7;color:#2B3647}
@@ -1159,7 +1256,9 @@ body{background:var(--ivory)}
 .ld .leader>.bio{order:2}
 .ld-side>.ld-photo{order:1}
 .ld-side>.ld-extra{order:3}
+.ld-side>.ld-quote{order:2;margin:0 0 28px}
 .ld-extra .chips{margin-top:0}
+.ld-extra .ld-commit-h{margin:22px 0 12px;text-align:center;font-size:11.5px;font-weight:700;letter-spacing:.14em;color:#fff;text-shadow:none}
 .ld-extra .ld-certs{margin-top:24px}
 @media(min-width:1024px){
  .ld-side{display:flex;flex-direction:column;align-items:stretch;grid-column:2;grid-row:1/span 2;align-self:start;padding-bottom:clamp(96px,10vw,160px);padding-top:48px}
@@ -1272,14 +1371,14 @@ body{background:var(--ivory)}
 }
 .mkc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
 @media(min-width:640px){.mkc{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(min-width:1024px){.mkc{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(min-width:1024px){.mkc{grid-template-columns:repeat(6,minmax(0,1fr))}}
 .mkc>div{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:16px 18px}
 .mkc b{display:block;font-family:'Plus Jakarta Sans',Inter,sans-serif;font-weight:800;font-size:clamp(26px,3vw,34px);letter-spacing:-.03em;line-height:1;color:#E2C07E}
 .mkc span{display:block;margin-top:8px;font-size:13px;color:rgba(255,255,255,.8)}
 /* qa5: tip below map on mobile, justify refinements, offers grid */
 .pfc-card.gone{pointer-events:none;visibility:hidden}
 .pfc-cap small{line-height:1.35}
-.pfc-num{white-space:nowrap;flex:none}
+.pfc-num{white-space:nowrap;flex:none;display:none}
 .pfc-cap small .pfc-fl{display:inline-block;width:20px;height:14px;border-radius:2px;vertical-align:-2px;margin-right:7px;box-shadow:0 0 0 1px rgba(11,31,58,.18)}
 .hz-meta span{line-height:1.3}
 .hz-meta{display:grid;grid-template-columns:repeat(2,1fr);width:100%;max-width:520px;row-gap:22px}
@@ -1289,7 +1388,7 @@ body{background:var(--ivory)}
 .hz-meta b{margin-bottom:0}
 .stat span{line-height:1.35}
 .stat{text-align:center}
-@media(max-width:767px){.pfc-ctrl{flex-wrap:wrap;row-gap:10px}.pfc-ctrl .dots{order:5;flex:0 0 100%;flex-wrap:wrap}}
+@media(max-width:767px){.pfc-ctrl{flex-wrap:nowrap}.pfc-ctrl .dots{order:0;flex:0 0 auto;flex-wrap:nowrap}}
 @media(max-width:899px){.tip{position:static;max-width:none;margin-top:10px}}
 @media(max-width:767px){
  .ld .role,.ld .bio p.role,.ld .bio p.ld-tag,.ld-tag{text-align:left;-webkit-hyphens:manual;hyphens:manual}
@@ -1455,7 +1554,7 @@ body{background:var(--ivory)}
 <div class="wrap">
 <div class="band-grid">
 <div class="nz-card collab2">
-<img src="./assets/70658428a06b8cef08ba7194f306c838.webp" alt="Neyu and E&amp;B Health logos side by side, joined by a blue-to-gold ring" width="1400" height="668">
+<div class="cl2-img"><img src="./assets/70658428a06b8cef08ba7194f306c838.webp" alt="Neyu and E&amp;B Health logos side by side, joined by a blue-to-gold ring" width="1400" height="668"><i class="rg r1" aria-hidden="true">®</i><i class="rg r2" aria-hidden="true">®</i></div>
 <div class="cl2-cap"><p class="k">NEYU × E&amp;B HEALTH</p><p class="v">Mar-Tech group · Health entity</p></div>
 <div class="nzx"><p class="tm">® Registered trademark · E&amp;B Health®</p><div class="nzn"><div><b>6+</b><span>Asian countries of presence</span></div><div><b>30+</b><span>Core products</span></div></div><div class="nzt"><span>Health</span><span>Nutrition</span><span>Beauty</span><span>Wellness</span></div></div>
 </div>
@@ -1479,8 +1578,8 @@ body{background:var(--ivory)}
 </div>
 </div>
 <div class="bl"><h3>Five integrated business lines</h3>
-<div class="bl-row" role="list"><div role="listitem">MarTech</div><div role="listitem">Digital Marketing<small>Performance marketing · Affiliate marketing</small></div><div role="listitem">Contact-Centre Sales</div><div role="listitem">E-commerce</div><div role="listitem">Health &amp; Wellness Product Distribution</div></div>
-<p class="bl-flow"><span>Customer acquisition</span><i>→</i><span>Sales conversion</span><i>→</i><span>Brand development</span><i>→</i><span>International market expansion</span></p></div>
+<div class="bl-row" role="list"><div role="listitem"><span class="bl-n">01</span><span class="bl-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg></span><b>MarTech</b></div><div role="listitem"><span class="bl-n">02</span><span class="bl-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></span><b>Digital Marketing</b><small>Performance marketing · Affiliate marketing</small></div><div role="listitem"><span class="bl-n">03</span><span class="bl-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.2-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg></span><b>Contact-Centre Sales</b></div><div role="listitem"><span class="bl-n">04</span><span class="bl-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg></span><b>E-commerce</b></div><div role="listitem"><span class="bl-n">05</span><span class="bl-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg></span><b>Health &amp; Wellness Product Distribution</b></div></div>
+<ol class="bl-flow" aria-label="Commercial value chain"><li><i>1</i><span>Customer acquisition</span></li><li><i>2</i><span>Sales conversion</span></li><li><i>3</i><span>Brand development</span></li><li><i>4</i><span>International market expansion</span></li></ol></div>
 <div class="vmv">
 <div><p class="eyebrow" style="margin-bottom: 8px">Our Vision</p><h3>A trusted international partner</h3><p>Connecting health, nutrition and beauty brands with markets and consumers worldwide.</p></div>
 <div><p class="eyebrow" style="margin-bottom: 8px">Our Mission</p><h3>The right brands, the right markets</h3><p>Creating sustainable distribution and making wellness more accessible.</p></div>
@@ -1573,7 +1672,7 @@ body{background:var(--ivory)}
 <!-- GLOBAL MARKETS -->
 <section class="sec on-navy" id="markets" aria-labelledby="km-h" style="background: radial-gradient(60% 45% at 50% 52%, rgba(90,140,230,0.12) 0%, rgba(60,110,200,0) 70%), radial-gradient(40% 40% at 88% 12%, rgba(201,168,106,0.2) 0%, rgba(201,168,106,0) 70%), linear-gradient(90deg, #071428 0%, #0D2548 28%, #123461 50%, #0D2548 72%, #071428 100%)">
 <div class="wrap">
-<div class="sec-head"><div class="h2c"><p class="eyebrow">Global Market Presence</p><h2 class="h2" id="km-h">Seven Markets. <em>One Global Vision.</em></h2><p class="sub">New Zealand, Vietnam, Indonesia, Thailand, Malaysia, the Philippines and India — plus established, active operations in Latin America.</p></div></div>
+<div class="sec-head"><div class="h2c"><p class="eyebrow">Global Market Presence</p><h2 class="h2" id="km-h">One Connected Team, <em>Eight Markets.</em></h2><p class="sub">Nearly 1,500 multinational professionals across Asia, New Zealand, Peru, and Colombia, working together to build NEYU’s commercial ecosystem.</p></div></div>
 <div class="kgrid full" style="margin-top: 36px">
 <div>
 <div class="mapwrap">
@@ -1587,25 +1686,21 @@ body{background:var(--ivory)}
 <path class="wroute nb" d="M578.9 328.9 Q622.9 326.0 646.1 363.5"></path>
 <path class="wroute nb" d="M578.9 328.9 Q504.6 345.6 454.9 288"></path>
 <path class="wroute nb" d="M578.9 328.9 Q850.0 380.0 883.2 653.6"></path>
-<path class="wroute exp" d="M578.9 328.9 Q1074.2 168.0 1470.2 506.3"></path>
+<path class="wroute exp" d="M578.9 328.9 Q1040.0 170.0 1427.0 431.0"></path>
+<path class="wroute exp" d="M578.9 328.9 Q1060.0 215.0 1443.0 556.0"></path>
 </svg>
-<button type="button" class="wm nb T" style="left: 36.18%; top: 43.27%" aria-pressed="{{mp.vn}}" onClick="{{pick.vn}}" onFocus="{{pick.vn}}" onMouseEnter="{{pick.vn}}" aria-label="Vietnam — Asia market"><span class="p" aria-hidden="true"></span><span class="nm">Vietnam</span></button>
-<button type="button" class="wm nb L" style="left: 34.49%; top: 48.43%" aria-pressed="{{mp.th}}" onClick="{{pick.th}}" onFocus="{{pick.th}}" onMouseEnter="{{pick.th}}" aria-label="Thailand — Asia market"><span class="p" aria-hidden="true"></span><span class="nm">Thailand</span></button>
-<button type="button" class="wm nb L" style="left: 34.72%; top: 55.93%" aria-pressed="{{mp.my}}" onClick="{{pick.my}}" onFocus="{{pick.my}}" onMouseEnter="{{pick.my}}" aria-label="Malaysia — Asia market"><span class="p" aria-hidden="true"></span><span class="nm">Malaysia</span></button>
-<button type="button" class="wm nb" style="left: 36.23%; top: 62.52%" aria-pressed="{{mp.id}}" onClick="{{pick.id}}" onFocus="{{pick.id}}" onMouseEnter="{{pick.id}}" aria-label="Indonesia — Asia market"><span class="p" aria-hidden="true"></span><span class="nm">Indonesia</span></button>
-<button type="button" class="wm nb" style="left: 40.38%; top: 47.83%" aria-pressed="{{mp.ph}}" onClick="{{pick.ph}}" onFocus="{{pick.ph}}" onMouseEnter="{{pick.ph}}" aria-label="Philippines — Asia market"><span class="p" aria-hidden="true"></span><span class="nm">Philippines</span></button>
-<button type="button" class="wm nb L" style="left: 28.43%; top: 37.89%" aria-pressed="{{mp.in}}" onClick="{{pick.in}}" onFocus="{{pick.in}}" onMouseEnter="{{pick.in}}" aria-label="India — Asia market"><span class="p" aria-hidden="true"></span><span class="nm">India</span></button>
-<button type="button" class="wm exp L" style="left: 91.89%; top: 66.62%" aria-pressed="{{mp.la}}" onClick="{{pick.la}}" onFocus="{{pick.la}}" onMouseEnter="{{pick.la}}" aria-label="Latin America — LATAM market"><span class="p" aria-hidden="true"></span><span class="nm">Latin America</span></button>
-<button type="button" class="wm hq L" style="left: 55.2%; top: 86%" aria-pressed="{{mp.nz}}" onClick="{{pick.nz}}" onFocus="{{pick.nz}}" onMouseEnter="{{pick.nz}}" aria-label="New Zealand — home market"><span class="p" aria-hidden="true"></span><span class="nm">New Zealand</span></button>
+<button type="button" class="wm nb T" style="left: 36.18%; top: 43.27%" aria-pressed="{{mp.vn}}" onClick="{{pick.vn}}" onFocus="{{pick.vn}}" onMouseEnter="{{pick.vn}}" aria-label="Vietnam — Asia market"><span class="p f-vn" aria-hidden="true"></span><span class="nm">Vietnam</span></button>
+<button type="button" class="wm nb L" style="left: 34.49%; top: 48.43%" aria-pressed="{{mp.th}}" onClick="{{pick.th}}" onFocus="{{pick.th}}" onMouseEnter="{{pick.th}}" aria-label="Thailand — Asia market"><span class="p f-th" aria-hidden="true"></span><span class="nm">Thailand</span></button>
+<button type="button" class="wm nb L" style="left: 34.72%; top: 55.93%" aria-pressed="{{mp.my}}" onClick="{{pick.my}}" onFocus="{{pick.my}}" onMouseEnter="{{pick.my}}" aria-label="Malaysia — Asia market"><span class="p f-my" aria-hidden="true"></span><span class="nm">Malaysia</span></button>
+<button type="button" class="wm nb" style="left: 36.23%; top: 62.52%" aria-pressed="{{mp.id}}" onClick="{{pick.id}}" onFocus="{{pick.id}}" onMouseEnter="{{pick.id}}" aria-label="Indonesia — Asia market"><span class="p f-id" aria-hidden="true"></span><span class="nm">Indonesia</span></button>
+<button type="button" class="wm nb" style="left: 40.38%; top: 47.83%" aria-pressed="{{mp.ph}}" onClick="{{pick.ph}}" onFocus="{{pick.ph}}" onMouseEnter="{{pick.ph}}" aria-label="Philippines — Asia market"><span class="p f-ph" aria-hidden="true"></span><span class="nm">Philippines</span></button>
+<button type="button" class="wm nb L" style="left: 28.43%; top: 37.89%" aria-pressed="{{mp.in}}" onClick="{{pick.in}}" onFocus="{{pick.in}}" onMouseEnter="{{pick.in}}" aria-label="India — Asia market"><span class="p f-in" aria-hidden="true"></span><span class="nm">India</span></button>
+<button type="button" class="wm exp L" style="left: 89.2%; top: 56.7%" aria-pressed="{{mp.co}}" onClick="{{pick.co}}" onFocus="{{pick.co}}" onMouseEnter="{{pick.co}}" aria-label="Colombia — in operation"><span class="p f-co" aria-hidden="true"></span><span class="nm">Colombia</span></button>
+<button type="button" class="wm exp L" style="left: 90.2%; top: 73.2%" aria-pressed="{{mp.pe}}" onClick="{{pick.pe}}" onFocus="{{pick.pe}}" onMouseEnter="{{pick.pe}}" aria-label="Peru — in operation"><span class="p f-pe" aria-hidden="true"></span><span class="nm">Peru</span></button>
+<button type="button" class="wm hq L" style="left: 55.2%; top: 86%" aria-pressed="{{mp.nz}}" onClick="{{pick.nz}}" onFocus="{{pick.nz}}" onMouseEnter="{{pick.nz}}" aria-label="New Zealand — home market"><span class="p f-nz" aria-hidden="true"></span><span class="nm">New Zealand</span></button>
 </div>
 </div>
 <div class="tip" aria-live="polite"><b>{{mkInfo.name}}</b><span>{{mkInfo.text}}</span></div>
-</div>
-<div class="legend">
-<span><i class="lh" aria-hidden="true"></i>New Zealand · Home market</span>
-<span><i class="lna" aria-hidden="true"></i>Asia · 6 markets</span>
-<span><i class="lla" aria-hidden="true"></i>Latin America (LATAM) · In operation</span>
-<span style="color: rgba(255,255,255,0.6)">Tap or hover a marker for details.</span>
 </div>
 <div class="mkc" role="list" aria-label="Customers by market">
 <div role="listitem"><b>16M</b><span>Thailand</span></div>
@@ -1613,7 +1708,9 @@ body{background:var(--ivory)}
 <div role="listitem"><b>9.4M</b><span>Indonesia</span></div>
 <div role="listitem"><b>7M</b><span>Malaysia</span></div>
 <div role="listitem"><b>800K</b><span>Philippines</span></div>
+<div role="listitem" class="tot"><b>45M+</b><span>Customer reach across five major Asian markets</span></div>
 </div>
+<div class="flagstrip"><p class="fs-h">8 MARKETS · SIX ASIAN COUNTRIES, PERU &amp; COLOMBIA</p><div class="fs-row"><span><img src="./assets/flags/id.svg" alt="" width="22" height="16">Indonesia</span><span><img src="./assets/flags/my.svg" alt="" width="22" height="16">Malaysia</span><span><img src="./assets/flags/th.svg" alt="" width="22" height="16">Thailand</span><span><img src="./assets/flags/vn.svg" alt="" width="22" height="16">Vietnam</span><span><img src="./assets/flags/in.svg" alt="" width="22" height="16">India</span><span><img src="./assets/flags/ph.svg" alt="" width="22" height="16">Philippines</span><span><img src="./assets/flags/co.svg" alt="" width="22" height="16">Colombia</span><span><img src="./assets/flags/pe.svg" alt="" width="22" height="16">Peru</span><span><img src="./assets/flags/nz.svg" alt="" width="22" height="16">New Zealand</span></div></div>
 </div>
 
 </div>
@@ -1634,30 +1731,32 @@ body{background:var(--ivory)}
 <div class="wrap ld-wrap">
 <div class="sec-head"><div class="h2c"><p class="eyebrow">Leadership Team</p><h2 class="h2" id="lead-h">Leadership With <em>Global Perspective</em></h2><p class="sub">Business leadership with a holistic view of health.</p></div></div>
 <div class="leader">
-<div class="ld-side"><div class="ld-photo framed"><span class="spark" aria-hidden="true"></span><div class="ld-frame"><img src="./assets/459a78cc15c05a56b92a71afad590bc3.webp" alt="Emily Nguyen, Founder and Chairwoman of Neyu Group, smiling outdoors in New Zealand" width="900" height="1125" loading="lazy"></div></div>
+<div class="ld-side"><div class="ld-photo framed"><span class="spark" aria-hidden="true"></span><div class="ld-frame"><img src="./assets/459a78cc15c05a56b92a71afad590bc3.webp" alt="Emily Nguyen, Founder and CEO of NEYU Group, smiling outdoors in New Zealand" width="900" height="1125" loading="lazy"></div></div>
 <div class="ld-extra">
-<div class="chips"><span>Henley Business School</span><span>P&amp;G Singapore</span><span>Watsons Singapore</span><span>Vingroup Vietnam</span><span>Foreign Trade University</span><span>PREKURE New Zealand</span></div>
+<div class="chips"><span>Henley Business School</span><span>P&amp;G Singapore</span><span>Watsons Singapore</span><span>Vingroup Vietnam</span><span>Investment &amp; Securities · Lecturing experience</span><span>PREKURE New Zealand</span></div>
 <div class="ld-certs">
 <p class="ld-certs-h">Certifications</p>
 <div class="ld-cert-row">
-<figure class="ld-cert"><img src="./assets/25fbeb410f85988244a4a3024cbe1eb5.webp" alt="Zumba Basic 1 Instructor License certificate, dated October 5, 2026" width="900" height="568" loading="lazy"><figcaption><b>Zumba® Basic 1</b><span>Official Instructor License · Oct 2026</span></figcaption></figure>
-<figure class="ld-cert"><img src="./assets/2ffacd60f73b63a885ed9d68d27ed420.webp" alt="Zumba Gold Instructor Certificate, dated October 5, 2026" width="900" height="562" loading="lazy"><figcaption><b>Zumba Gold®</b><span>Official Instructor Certificate · Oct 2026</span></figcaption></figure>
+<figure class="ld-cert"><img src="./assets/25fbeb410f85988244a4a3024cbe1eb5.webp" alt="Zumba Basic 1 Instructor License certificate, dated October 5, 2026" width="900" height="568" loading="lazy"><figcaption><b>Zumba®</b><span>Official Zumba® Instructor</span></figcaption></figure>
+<figure class="ld-cert"><img src="./assets/2ffacd60f73b63a885ed9d68d27ed420.webp" alt="Zumba Gold Instructor Certificate, dated October 5, 2026" width="900" height="562" loading="lazy"><figcaption><b>Zumba Gold®</b><span>Official Zumba Gold® Instructor</span></figcaption></figure>
 </div>
+<div class="ld-cert-txt"><div><b>NASM, USA</b><span>Certified Personal Trainer (CPT)</span></div><div><b>PREKURE New Zealand</b><span>Metabolic Health · Mental Wellbeing · Nutrition · Lifestyle Medicine</span></div></div>
 </div>
+<div class="ld-commit"><p class="ld-commit-h"><b>Her professional journey reflects a commitment to</b><i>creating long-term value through technology, commerce, and healthier living</i></p><div class="ld-commit-row"><span>Customer-centric innovation</span><span>Operational excellence</span><span>Sustainable business growth</span></div></div>
 </div></div>
 <div class="bio">
 <h3>EMILY NGUYEN</h3>
-<p class="role">FOUNDER &amp; CHAIRWOMAN – NEYU GROUP</p>
-<p class="ld-tag">Visionary Entrepreneur <i>|</i> International Business Leader <i>|</i> Technology, Commerce &amp; Holistic Healthcare</p>
-<p>Emily Nguyen is a visionary Vietnamese-Kiwi entrepreneur and international business leader, combining a strong foundation in corporate finance, strategic leadership, operational excellence, product development, and multinational business development. Her leadership approach is distinguished by a customer-centric mindset, strategic foresight, and the ability to build, manage, and scale businesses across diverse international markets.</p>
-<p>As the Founder and Chairwoman of Neyu Group, she has built and scaled a multinational business generating approximately US$200 million in cumulative revenue over six years, with operations across six Asian countries and business activities extending into Latin America. Her forward-looking vision has been instrumental in developing Neyu into a diversified multinational business, connecting technology, product innovation, and customer-centric commercial models across international markets.</p>
+<p class="role">FOUNDER &amp; CEO – NEYU GROUP</p>
+<p class="ld-tag">Entrepreneur <i>|</i> International Business Leader <i>|</i> Commerce &amp; Holistic Health</p>
+<div class="ld-kpis" role="list"><div role="listitem"><b>US$200M+</b><span>Cumulative revenue, 2020–2025</span></div><div role="listitem"><b>8</b><span>Markets of operation: six Asian countries, Peru, and Colombia</span></div><div role="listitem"><b>~1,500</b><span>Professionals across NEYU Group</span></div></div>
+<p>Emily Nguyen is a Vietnamese-Kiwi entrepreneur and international business leader, combining a strong foundation in corporate finance, strategic leadership, operational excellence, product development, and international business development. Her leadership approach is distinguished by a customer-centric mindset, strategic foresight, and the ability to build, manage, and scale businesses across diverse international markets.</p>
+<p>As the Founder and CEO of NEYU Group, she has built and scaled a business generating over US$200 million in cumulative revenue between 2020 and 2025, with operations across eight markets: six Asian countries, Peru, and Colombia. She has led NEYU’s development into a diversified group, connecting technology, product innovation, and customer-centric commercial models across international markets.</p>
 <p>With a professional background spanning multinational corporations, finance, banking, and academia, Emily has gained experience at P&amp;G Singapore, Watsons Singapore, and Vingroup Vietnam, alongside experience lecturing in investment and securities. She holds a Master’s degree in Corporate Finance from Henley Business School, University of Reading (UK).</p>
-<details class="ld-more"><summary><span class="m">Read more</span><span class="l">Read less</span></summary>
 <p>Building on her international business experience, Emily is pursuing her passion for preventive healthcare, healthy longevity, and holistic wellbeing, further developing her knowledge in Metabolic Health, Mental Wellbeing, Nutrition, and Lifestyle Medicine through professional training at PREKURE New Zealand. She is also a Certified Personal Trainer (CPT) through the National Academy of Sports Medicine (NASM), USA, reflecting her commitment to integrating physical fitness and preventive health into a holistic approach to wellbeing.</p>
 <p>Her professional journey reflects a commitment to customer-centric innovation, operational excellence, and sustainable business growth, creating long-term value through technology, commerce, and healthier living.</p>
-</details>
 </div>
 </div>
+
 </div>
 </section>
 
@@ -1667,13 +1766,9 @@ body{background:var(--ivory)}
 <div>
 <div class="sec-head" style="align-items: center">
 <div><h2 class="h2" id="who-h">Who We <em>Partner</em> With</h2><p class="sub">Four ways to grow with E&amp;B.</p></div>
-<div class="arrows">
-<button type="button" class="arr" aria-label="Previous partner type" onClick="{{ptPrev}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg></button>
-<button type="button" class="arr" aria-label="Next partner type" onClick="{{ptNext}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button>
 </div>
-</div>
-<div aria-live="polite"><sc-if value="{{pt0}}" hint-placeholder-val="{{ true }}"><article class="pcard" aria-label="1 of 4"><div class="top"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path><path d="M17 18h1"></path><path d="M12 18h1"></path><path d="M7 18h1"></path></svg></span><h3>Manufacturers</h3></div><p>Take your health, nutrition and beauty products to international distribution.</p><a class="textlink" href="#partnership-inquiry" onClick="{{pickManufacturer}}" style="align-self: flex-start">Partner as a Manufacturer <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></article></sc-if><sc-if value="{{pt1}}" hint-placeholder-val="{{ false }}"><article class="pcard" aria-label="2 of 4"><div class="top"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"></path><circle cx="7.5" cy="7.5" r="1"></circle></svg></span><h3>Brand Owners</h3></div><p>Established and emerging brands ready to grow their international presence.</p><a class="textlink" href="#partnership-inquiry" onClick="{{pickBrand}}" style="align-self: flex-start">Partner as a Brand Owner <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></article></sc-if><sc-if value="{{pt2}}" hint-placeholder-val="{{ false }}"><article class="pcard" aria-label="3 of 4"><div class="top"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"></path><path d="M15 18H9"></path><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"></path><circle cx="17" cy="18" r="2"></circle><circle cx="7" cy="18" r="2"></circle></svg></span><h3>Distribution Partners</h3></div><p>Local distributors ready to develop health and beauty brands in their market.</p><a class="textlink" href="#partnership-inquiry" onClick="{{pickDistributor}}" style="align-self: flex-start">Partner as a Distributor <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></article></sc-if><sc-if value="{{pt3}}" hint-placeholder-val="{{ false }}"><article class="pcard" aria-label="4 of 4"><div class="top"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"></path><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"></path><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"></path><path d="M10 6h4"></path><path d="M10 10h4"></path><path d="M10 14h4"></path><path d="M10 18h4"></path></svg></span><h3>Strategic Business Partners</h3></div><p>Organizations seeking long-term commercial collaboration.</p><a class="textlink" href="#partnership-inquiry" onClick="{{pickStrategic}}" style="align-self: flex-start">Explore Strategic Partnership <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></article></sc-if></div>
-<div class="dots"><sc-for list="{{ptDots}}" as="d" hint-placeholder-count="4"><button type="button" class="{{d.cls}}" aria-label="{{d.label}}" aria-pressed="{{d.pressed}}" onClick="{{d.go}}"><span></span></button></sc-for></div>
+<div class="pgrid"><article class="pcard" aria-label="1 of 4"><div class="top"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path><path d="M17 18h1"></path><path d="M12 18h1"></path><path d="M7 18h1"></path></svg></span><h3>Manufacturers</h3></div><p>Take your health, nutrition and beauty products to international distribution.</p><a class="textlink" href="#partnership-inquiry" onClick="{{pickManufacturer}}" style="align-self: flex-start">Partner as a Manufacturer <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></article><article class="pcard" aria-label="2 of 4"><div class="top"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"></path><circle cx="7.5" cy="7.5" r="1"></circle></svg></span><h3>Brand Owners</h3></div><p>Established brands and emerging businesses looking to expand their international presence.</p><a class="textlink" href="#partnership-inquiry" onClick="{{pickBrand}}" style="align-self: flex-start">Partner as a Brand Owner <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></article><article class="pcard" aria-label="3 of 4"><div class="top"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"></path><path d="M15 18H9"></path><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"></path><circle cx="17" cy="18" r="2"></circle><circle cx="7" cy="18" r="2"></circle></svg></span><h3>Distribution Partners</h3></div><p>Local distributors and commercial partners interested in developing health and beauty brands in their markets.</p><a class="textlink" href="#partnership-inquiry" onClick="{{pickDistributor}}" style="align-self: flex-start">Partner as a Distributor <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></article><article class="pcard" aria-label="4 of 4"><div class="top"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"></path><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"></path><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"></path><path d="M10 6h4"></path><path d="M10 10h4"></path><path d="M10 14h4"></path><path d="M10 18h4"></path></svg></span><h3>Strategic Business Partners</h3></div><p>Organizations seeking long-term commercial collaboration and international business opportunities.</p><a class="textlink" href="#partnership-inquiry" onClick="{{pickStrategic}}" style="align-self: flex-start">Explore Strategic Partnership <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></article></div>
+
 </div>
 <div class="cta-panel">
 <img src="./assets/3b6d61f66c44cf9b46e5c455e707aa78.jpg" alt="" aria-hidden="true" loading="lazy">
@@ -1690,17 +1785,30 @@ body{background:var(--ivory)}
 <!-- PRODUCTS -->
 <section class="sec pf-dark on-navy" id="products" aria-labelledby="prod-h">
 <div class="wrap">
-<div class="sec-head"><div class="h2c"><h2 class="h2" id="prod-h">The E&amp;B Health <em>Portfolio</em></h2><p class="sub">Health, nutrition and beauty — built for evolving consumer needs.</p></div><a class="more" href="#partnership-inquiry" onClick="{{pickDistributor}}">Become a Distribution Partner <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div>
-<div class="catrow"><div class="catc"><img src="./assets/49acb5844baa87ce4f21cf588bf79d29.jpg" alt="" aria-hidden="true" loading="lazy"><div><b>Health &amp; Wellness</b><span>General wellness · Joint &amp; bone · Cardiovascular · Specialized support</span></div></div><div class="catc"><img src="./assets/3c3b9c33f78ebc0c387933192d937a63.jpg" alt="" aria-hidden="true" loading="lazy"><div><b>Nutrition &amp; Supplements</b><span>Vitamins &amp; minerals · Supplements · Plant-based · Functional nutrition</span></div></div><div class="catc"><img src="./assets/b0ede46a75d4798c77e923e2ede33f30.jpg" alt="" aria-hidden="true" loading="lazy"><div><b>Beauty &amp; Personal Care</b><span>Skincare · Beauty supplements · Personal care · Beauty &amp; wellness</span></div></div></div>
+<div class="sec-head"><div class="h2c"><p class="eyebrow">E&amp;B HEALTH® · OWN-BRAND PRODUCT PORTFOLIO</p><h2 class="h2" id="prod-h">The E&amp;B Health® <em>Portfolio</em></h2><p class="sub">Health, nutrition and beauty — built for evolving consumer needs.</p></div><a class="more" href="#partnership-inquiry" onClick="{{pickDistributor}}">Become a Distribution Partner <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div>
+<p class="pf-range">PRODUCT RANGE · 30+ CORE PRODUCTS</p>
+<div class="catrow"><div class="catc"><img src="./assets/49acb5844baa87ce4f21cf588bf79d29.jpg" alt="" aria-hidden="true" loading="lazy"><div><b>Dietary supplements</b><span>Probiotics · Sports nutrition · Weight management · Senior wellness</span></div></div><div class="catc"><img src="./assets/3c3b9c33f78ebc0c387933192d937a63.jpg" alt="" aria-hidden="true" loading="lazy"><div><b>Food</b><span>Children &amp; maternity · Naturally organic &amp; vegetarian · Pet specialties · Honey</span></div></div><div class="catc"><img src="./assets/b0ede46a75d4798c77e923e2ede33f30.jpg" alt="" aria-hidden="true" loading="lazy"><div><b>Cosmetics</b><span>Hair care · Anti-ageing</span></div></div></div>
+<p class="pf-range" style="margin-top: 22px">KEY NEW ZEALAND INGREDIENTS</p>
+<div class="pf-ing"><span>Deer velvet</span><span>Manuka honey</span><span>Blueberries</span><span>Green mussel</span><span>Kawakawa</span><span>Kiwi fruit</span><span>Krill oil</span><span>Colostrum milk</span><span>Omega 3</span><span>Oysters</span><span>Probiotics</span><span>Propolis</span><span>Royal jelly</span></div>
 <div class="pfc" role="region" aria-roledescription="carousel" aria-label="E&amp;B Health product portfolio" onMouseEnter="{{pfHoverOn}}" onMouseLeave="{{pfHoverOff}}" onTouchStart="{{pfTouchStart}}" onTouchEnd="{{pfTouchEnd}}">
 <div class="pfc-stage">
 <sc-for list="{{pfCards}}" as="c" hint-placeholder-count="5"><button type="button" class="{{c.cls}}" style="{{c.style}}" onClick="{{c.go}}" aria-label="{{c.label}}" aria-current="{{c.cur}}" tabindex="{{c.tab}}"><span class="pfc-img"><img src="{{c.src}}" alt="{{c.alt}}" width="960" height="720" loading="lazy"></span><span class="pfc-cap"><img src="./assets/671d17b9a09b17bcb6d6dbbfdfa79357.png" alt="" aria-hidden="true"><span><b>{{c.name}}</b><small><sc-if value="{{c.hasFlag}}" hint-placeholder-val="{{ false }}"><img class="pfc-fl" src="{{c.flag}}" alt="{{c.geo}}" width="20" height="14"></sc-if>{{c.sub}}</small></span><span class="pfc-num">{{c.num}}</span></span></button></sc-for>
+<button type="button" class="pfc-nav pfc-prev" aria-label="Previous product" onClick="{{pfPrev}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg></button>
+<button type="button" class="pfc-nav pfc-next" aria-label="Next product" onClick="{{pfNext}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button>
+</div>
+<div class="pf-det" aria-live="polite">
+<sc-for list="{{pfDetAll}}" as="d" hint-placeholder-count="6"><div class="{{d.cls}}" aria-hidden="{{d.hid}}">
+<p class="pf-det-tag"><b>{{d.name}}</b><span>{{d.market}} · {{d.tag}}</span></p>
+<div class="pf-det-body">
+<p class="pf-det-s">{{d.short}}</p>
+<sc-if value="{{d.hasDetail}}" hint-placeholder-val="{{ true }}"><p class="pf-det-d">{{d.detail}}</p></sc-if>
+<sc-if value="{{d.hasChips}}" hint-placeholder-val="{{ true }}"><div class="pf-det-c"><sc-for list="{{d.chips}}" as="c" hint-placeholder-count="3"><span>{{c.t}}</span></sc-for></div></sc-if>
+</div>
+</div></sc-for>
 </div>
 <div class="pfc-ctrl">
-<button type="button" class="arr" aria-label="Previous product" onClick="{{pfPrev}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg></button>
 <div class="dots" style="margin-top: 0"><sc-for list="{{pfDots}}" as="d" hint-placeholder-count="5"><button type="button" class="{{d.cls}}" aria-label="{{d.label}}" aria-pressed="{{d.pressed}}" onClick="{{d.go}}"><span></span></button></sc-for></div>
-<button type="button" class="arr" aria-label="Next product" onClick="{{pfNext}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button>
-<button type="button" class="arr" aria-label="{{pfPPLabel}}" onClick="{{pfToggle}}"><sc-if value="{{pfPaused}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="width: 14px; height: 14px"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg></sc-if><sc-if value="{{pfPlaying}}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="width: 14px; height: 14px"><rect x="14" y="4" width="4" height="16" rx="1"></rect><rect x="6" y="4" width="4" height="16" rx="1"></rect></svg></sc-if></button>
+<button type="button" class="arr pfc-pp" aria-label="{{pfPPLabel}}" onClick="{{pfToggle}}"><sc-if value="{{pfPaused}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="width: 14px; height: 14px"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg></sc-if><sc-if value="{{pfPlaying}}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="width: 14px; height: 14px"><rect x="14" y="4" width="4" height="16" rx="1"></rect><rect x="6" y="4" width="4" height="16" rx="1"></rect></svg></sc-if></button>
 </div>
 <p class="sr-only" aria-live="polite">{{pfLive}}</p>
 </div>
@@ -1758,6 +1866,8 @@ body{background:var(--ivory)}
 <div><p class="k">REGISTERED COUNTRY</p><p class="v">New Zealand</p></div>
 <div><p class="k">NZBN</p><p class="v">9429049141115</p></div>
 <div class="full"><p class="k">REGISTERED ADDRESS</p><p class="v">747 Ngunguru Road, RD 3, Whangarei 0173, New Zealand</p></div>
+<div><p class="k">EMAIL</p><p class="v"><a href="mailto:sales@enb.co.nz">sales@enb.co.nz</a></p></div>
+<div><p class="k">WEBSITE</p><p class="v"><a href="https://enb.co.nz" rel="noopener">enb.co.nz</a> · NEYU Group <a href="https://neyu.co" rel="noopener">neyu.co</a></p></div>
 </div>
 </div>
 <div class="cform">
@@ -1790,7 +1900,7 @@ body{background:var(--ivory)}
 </div>
 <div><h4>Company</h4><ul><li><a href="#about">About Us</a></li><li><a href="#business">Our Business</a></li><li><a href="#markets">Global Markets</a></li><li><a href="#products">Brands &amp; Products</a></li></ul></div>
 <div><h4>Work With Us</h4><ul><li><a href="#partnerships">Partnerships</a></li><li><a href="#partnership-inquiry">Partnership Inquiry</a></li><li><a href="#contact">Contact Us</a></li></ul></div>
-<div><h4>E &amp; B New Zealand Limited</h4><p style="margin: 0; line-height: 1.7">747 Ngunguru Road, RD 3,<br>Whangarei 0173, New Zealand<br>NZBN 9429049141115</p><p style="margin: 12px 0 0"></p></div>
+<div><h4>E &amp; B New Zealand Limited</h4><p style="margin: 0; line-height: 1.7">747 Ngunguru Road, RD 3,<br>Whangarei 0173, New Zealand<br>NZBN 9429049141115</p><p style="margin: 12px 0 0; line-height: 1.7"><a href="mailto:sales@enb.co.nz">sales@enb.co.nz</a><br><a href="https://enb.co.nz" rel="noopener">enb.co.nz</a><br>NEYU Group · <a href="https://neyu.co" rel="noopener">neyu.co</a></p></div>
 </div>
 <div class="wrap fbot">
 <span>© 2026 E &amp; B New Zealand Limited. All rights reserved.</span>
@@ -1821,26 +1931,23 @@ var EB_CONFIG = {
 };
 var NAV = [['about','About Us'],['business','Our Business'],['markets','Global Markets'],['products','Brands & Products'],['partnerships','Partnerships']];
 var MARKETS = {
-  vn: { name: 'Vietnam · Asia', text: 'Where Neyu began in 2018 — offices in Hanoi and Ho Chi Minh City. 12M customers.' },
+  vn: { name: 'Vietnam · Asia', text: 'NEYU Group · since 2018. 12M customers.' },
   id: { name: 'Indonesia · Asia', text: 'Neyu office in South Jakarta. 9.4M customers.' },
   th: { name: 'Thailand · Asia', text: 'Neyu office in Bangkok. 16M customers.' },
   my: { name: 'Malaysia · Asia', text: 'Neyu office in Petaling Jaya. 7M customers.' },
   ph: { name: 'Philippines · Asia', text: 'Neyu office in Pasig City. 800K customers.' },
   in: { name: 'India · Asia', text: 'Neyu office in Thane.' },
-  la: { name: 'Latin America · LATAM', text: 'Established, active operations in Latin America.' },
-  nz: { name: 'New Zealand · Home market', text: 'E & B New Zealand Limited is registered in Whangarei, New Zealand.' }
+  pe: { name: 'Peru · Latin America', text: 'Peru · Colombia — In operation.' },
+  co: { name: 'Colombia · Latin America', text: 'Peru · Colombia — In operation.' },
+  nz: { name: 'New Zealand · E&B hub', text: 'New Zealand · E&B New Zealand' }
 };
 var PF_ITEMS = [
-  { name: 'Sweet Dream', src: './assets/78c1e978ddc34b1038328c588e96b6da.jpg', alt: 'Sweet Dream bottle among lavender on a mossy rock' },
-  { name: 'KiwiGreen Complex5', src: './assets/905490301823b9ecbc2f2fcd2540a078.jpg', alt: 'KiwiGreen Complex5 box and sachet with kiwifruit on moss' },
-  { name: 'KiwiGold Probiotics', src: './assets/15e70b2bb2c95abd54ff2494435b9bbd.jpg', alt: 'KiwiGold Probiotics bottle with white blossoms on moss' },
-  { name: 'Fibervital', src: './assets/e63012080b8ffe0fa7333270075baf28.jpg', alt: 'Fibervital boxes and sachets on a mossy rock' },
-  { name: 'Enotolic', src: './assets/e3a6c57b026328e5f8acd033c950fa49.jpg', alt: 'Enotolic box and bottle with green grapes on moss' },
-  { name: 'Megamove', src: './assets/offer-01.webp', alt: 'Megamove product box and bottle' },
-  { name: 'Protolite', src: './assets/offer-02.webp', alt: 'Protolite product box and bottle' },
-  { name: 'Detarin', src: './assets/offer-03.webp', alt: 'Detarin product box and bottle' },
-  { name: 'Bonivita', src: './assets/offer-04.webp', alt: 'Bonivita product box and bottle' },
-  { name: 'Urafirin', src: './assets/offer-05.webp', alt: 'Urafirin product box and bottle' }
+  { name: 'KiwiGreen Complex 5', sub: 'Thailand', geo: 'Thailand', flag: './assets/flags/th.svg', tag: 'Natural superfood · 5 in 1', short: 'A 5-in-1 nutritional blend of natural ingredients.', detail: 'Combines New Zealand green kiwifruit (Actazin®), soluble inulin fibre (Orafti®), pea protein, Acerola cherry, and Icelandic marine algae to help support digestive health and provide fibre, vitamins, and nutrients.', chips: ['NZ green kiwifruit (Actazin®)', 'Inulin (Orafti®)', 'Pea protein', 'Acerola cherry', 'Icelandic marine algae'], src: './assets/905490301823b9ecbc2f2fcd2540a078.jpg', alt: 'KiwiGreen Complex 5 box and sachet with kiwifruit on moss' },
+  { name: 'Fibervital', sub: 'Thailand', geo: 'Thailand', flag: './assets/flags/th.svg', tag: 'Soluble fibre', short: 'A soluble fibre supplement for everyday digestive health.', detail: 'Featuring Fibersol®, a corn-derived soluble dietary fibre that helps support digestive function and a balanced gut microbiome. Sugar-free, fat-free, and cholesterol-free.', chips: ['Fibersol®', 'Sugar-free', 'Fat-free', 'Cholesterol-free'], src: './assets/e63012080b8ffe0fa7333270075baf28.jpg', alt: 'Fibervital boxes and sachets on a mossy rock' },
+  { name: 'KiwiGold Probiotics', sub: 'Thailand', geo: 'Thailand', flag: './assets/flags/th.svg', tag: 'Probiotics', short: 'A probiotic supplement with 50 billion CFU per sachet.', detail: 'A probiotic dietary supplement containing 50 billion CFU per sachet, formulated to help support a balanced gut microbiome.', chips: ['50 billion CFU / sachet', 'Gut microbiome balance'], src: './assets/15e70b2bb2c95abd54ff2494435b9bbd.jpg', alt: 'KiwiGold Probiotics bottle with white blossoms on moss' },
+  { name: 'Sweet Dream', sub: 'Thailand', geo: 'Thailand', flag: './assets/flags/th.svg', tag: 'Sleep care', short: 'A sleep-support supplement with advanced nutritional technology.', detail: 'Formulated to help support restful sleep, featuring MASTER™ Technology to optimize nutrient absorption, combined with milk-derived casein protein and germinated brown rice powder.', chips: ['MASTER™ Technology', 'Milk casein protein', 'Germinated brown rice'], src: './assets/78c1e978ddc34b1038328c588e96b6da.jpg', alt: 'Sweet Dream bottle among lavender on a mossy rock' },
+  { name: 'Enotolic', sub: 'Malaysia', geo: 'Malaysia', flag: './assets/flags/my.svg', tag: 'Antioxidant', short: 'An antioxidant supplement with grape seed extract.', detail: 'Formulated with 300 mg of proanthocyanidin-rich grape seed extract, a widely researched natural antioxidant, combined with potassium to help support the body’s antioxidant defences.', chips: ['300 mg grape seed extract', 'Proanthocyanidin', 'Potassium'], src: './assets/e3a6c57b026328e5f8acd033c950fa49.jpg', alt: 'Enotolic box and bottle with green grapes on moss' },
+  { name: 'New Zealand Manuka Honey', sub: 'Thailand · Malaysia', geo: 'Thailand', flag: './assets/flags/th.svg', tag: 'Manuka honey', short: 'Product of New Zealand, exported to Thailand and Malaysia. Net 250 g, Halal certified.', detail: '', chips: [], src: './assets/manuka-honey.jpg', alt: 'New Zealand Manuka Honey jar, net 250 g' }
 ];
 var PFN = PF_ITEMS.length;
 var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -2037,6 +2144,7 @@ class Component extends DCLogic {
       pfHoverOff: function () { if (self.state.pfHover) self.setState({ pfHover: false }); },
       pfTouchStart: function (e) { self.pfX = e.touches && e.touches[0] ? e.touches[0].clientX : null; },
       pfTouchEnd: function (e) { if (self.pfX == null || !e.changedTouches || !e.changedTouches[0]) return; var dx = e.changedTouches[0].clientX - self.pfX; self.pfX = null; if (Math.abs(dx) > 40) self.setState({ pf: (self.state.pf + (dx < 0 ? 1 : PFN - 1)) % PFN }); },
+      pfDetAll: PF_ITEMS.map(function (p, i) { return { cls: s.pf === i ? 'pf-det-l on' : 'pf-det-l', hid: s.pf === i ? 'false' : 'true', name: p.name, market: p.sub, tag: p.tag, short: p.short, detail: p.detail, hasDetail: !!p.detail, hasChips: p.chips.length > 0, chips: p.chips.map(function (t) { return { t: t }; }) }; }),
       pfLive: 'Showing ' + PF_ITEMS[s.pf].name + ', ' + (s.pf + 1) + ' of ' + PFN,
       closeAnn: function () { self.setState({ annOpen: false }); },
       pt0: s.pt === 0, pt1: s.pt === 1, pt2: s.pt === 2, pt3: s.pt === 3,
@@ -2059,8 +2167,8 @@ class Component extends DCLogic {
       hoverOn: function () { if (!self.state.hover) self.setState({ hover: true }); },
       hoverOff: function () { if (self.state.hover) self.setState({ hover: false }); },
       mapCls: s.drawn ? 'mapbox draw' : 'mapbox',
-      mp: { vn: s.mk === 'vn' ? 'true' : 'false', th: s.mk === 'th' ? 'true' : 'false', my: s.mk === 'my' ? 'true' : 'false', id: s.mk === 'id' ? 'true' : 'false', ph: s.mk === 'ph' ? 'true' : 'false', in: s.mk === 'in' ? 'true' : 'false', la: s.mk === 'la' ? 'true' : 'false', nz: s.mk === 'nz' ? 'true' : 'false' },
-      pick: { vn: pickMk('vn'), th: pickMk('th'), my: pickMk('my'), id: pickMk('id'), ph: pickMk('ph'), in: pickMk('in'), la: pickMk('la'), nz: pickMk('nz') },
+      mp: { vn: s.mk === 'vn' ? 'true' : 'false', th: s.mk === 'th' ? 'true' : 'false', my: s.mk === 'my' ? 'true' : 'false', id: s.mk === 'id' ? 'true' : 'false', ph: s.mk === 'ph' ? 'true' : 'false', in: s.mk === 'in' ? 'true' : 'false', pe: s.mk === 'pe' ? 'true' : 'false', co: s.mk === 'co' ? 'true' : 'false', nz: s.mk === 'nz' ? 'true' : 'false' },
+      pick: { vn: pickMk('vn'), th: pickMk('th'), my: pickMk('my'), id: pickMk('id'), ph: pickMk('ph'), in: pickMk('in'), pe: pickMk('pe'), co: pickMk('co'), nz: pickMk('nz') },
       mkInfo: mk,
       ptype: s.ptype,
       setPtype: function (e) { self.setState({ ptype: e.target.value }); },
